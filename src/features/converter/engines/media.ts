@@ -24,7 +24,10 @@ async function getFFmpeg(progress: RunContext["progress"]) {
 
 async function withFFmpeg(
   ctx: RunContext,
-  job: (ff: FFmpeg, setIndex: (i: number, n: number) => void) => Promise<OutputFile[]>,
+  job: (
+    ff: FFmpeg,
+    setIndex: (i: number, n: number) => void,
+  ) => Promise<OutputFile[]>,
 ) {
   const { signal, progress } = ctx;
   throwIfAborted(signal);
@@ -108,7 +111,14 @@ export function audioExtractEngine(format: keyof typeof AUDIO): Engine {
           const outName = `out-${i}.${format}`;
           const args = ["-i", inName, "-vn", ...AUDIO[format].codec];
           if (format !== "wav") args.push("-b:a", `${options.bitrate ?? 192}k`);
-          const blob = await runFile(ff, file, inName, outName, [...args, outName], AUDIO[format].mime);
+          const blob = await runFile(
+            ff,
+            file,
+            inName,
+            outName,
+            [...args, outName],
+            AUDIO[format].mime,
+          );
           out.push({ name: `${baseName(file.name)}.${format}`, blob });
         }
         progress(1);
@@ -147,7 +157,9 @@ export function audioToVideoEngine(): Engine {
           g.drawImage(bmp, (w - dw) / 2, (h - dh) / 2, dw, dh);
           bmp.close();
         }
-        const cover = new Uint8Array(await (await canvasToBlob(canvas, "image/png")).arrayBuffer());
+        const cover = new Uint8Array(
+          await (await canvasToBlob(canvas, "image/png")).arrayBuffer(),
+        );
         await ff.writeFile("cover.png", cover);
 
         const out: OutputFile[] = [];
@@ -165,12 +177,31 @@ export function audioToVideoEngine(): Engine {
               inName,
               outName,
               [
-                "-loop", "1", "-framerate", "5", "-i", "cover.png",
-                "-i", inName,
-                "-c:v", "libx264", "-tune", "stillimage", "-preset", "ultrafast",
-                "-pix_fmt", "yuv420p", "-r", "5",
-                "-c:a", "aac", "-b:a", "192k",
-                "-shortest", "-movflags", "+faststart",
+                "-loop",
+                "1",
+                "-framerate",
+                "5",
+                "-i",
+                "cover.png",
+                "-i",
+                inName,
+                "-c:v",
+                "libx264",
+                "-tune",
+                "stillimage",
+                "-preset",
+                "ultrafast",
+                "-pix_fmt",
+                "yuv420p",
+                "-r",
+                "5",
+                "-c:a",
+                "aac",
+                "-b:a",
+                "192k",
+                "-shortest",
+                "-movflags",
+                "+faststart",
                 outName,
               ],
               "video/mp4",

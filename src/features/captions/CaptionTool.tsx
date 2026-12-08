@@ -27,7 +27,14 @@ export default function CaptionTool() {
             Auto Caption
           </h1>
           <p className="mt-1 text-sm text-slate-500 ">
-            Turn a video into editable captions, then export them your way.
+            Turn a video into editable captions, then export them your way.{" "}
+            <Link
+              to="/tools/video-to-text"
+              className="font-semibold text-teal-700 hover:underline"
+            >
+              Just need text? Try Video to Text
+            </Link>
+            .
           </p>
         </div>
         <div className="hidden items-center gap-2 pb-1 text-xs font-medium text-slate-500 sm:flex ">

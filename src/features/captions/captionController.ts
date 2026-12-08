@@ -1,4 +1,5 @@
 // @ts-nocheck
+import { cuesToText } from "./transcript";
 export function mountCaptionTool(root) {
   const $ = (i) => root.querySelector(`#${i}`),
     vid = $("vid"),
@@ -13,8 +14,9 @@ export function mountCaptionTool(root) {
   ];
   $("lang").replaceChildren(
     new Option("Auto-detect", ""),
-    ...languages.map((language) =>
-      new Option(language[0].toUpperCase() + language.slice(1), language),
+    ...languages.map(
+      (language) =>
+        new Option(language[0].toUpperCase() + language.slice(1), language),
     ),
   );
   const S0 = {
@@ -137,7 +139,7 @@ export function mountCaptionTool(root) {
     words = [];
     cues = [];
     renderCues();
-    ["burn", "srt", "vtt"].forEach((i) => ($(i).disabled = 1));
+    ["burn", "srt", "vtt", "txt"].forEach((i) => ($(i).disabled = 1));
     st("");
   }
   $("drop").onclick = () => $("file").click();
@@ -219,7 +221,9 @@ export function mountCaptionTool(root) {
             " captions ready. Review them, adjust the style, then export."
         : "No speech found.",
     );
-    ["burn", "srt", "vtt"].forEach((i) => ($(i).disabled = !cues.length));
+    ["burn", "srt", "vtt", "txt"].forEach(
+      (i) => ($(i).disabled = !cues.length),
+    );
   }
   function onWM({ data }) {
     if (!data) return;
@@ -275,10 +279,13 @@ export function mountCaptionTool(root) {
             worker = null;
             idle("The transcription worker stopped unexpectedly. Try again.");
           };
-      } catch (error) {
+        } catch (error) {
           worker?.terminate();
           worker = null;
-          console.error("Auto Caption could not create its transcription worker.", error);
+          console.error(
+            "Auto Caption could not create its transcription worker.",
+            error,
+          );
           const reason = error instanceof Error ? error.message : String(error);
           idle(`Could not start the transcription worker: ${reason}`);
           return;
@@ -558,6 +565,12 @@ export function mountCaptionTool(root) {
           cues.map((c) => `${fmt(c.s)} --> ${fmt(c.e)}\n${c.t}\n`).join("\n"),
       ]),
       base() + ".vtt",
+    );
+
+  $("txt").onclick = () =>
+    save(
+      new Blob([cuesToText(cues)], { type: "text/plain;charset=utf-8" }),
+      base() + ".txt",
     );
 
   // ---- burn-in export ----

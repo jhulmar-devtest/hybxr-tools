@@ -51,7 +51,10 @@ function audioFromVideo(to: "mp3" | "m4a" | "wav"): Conversion {
   };
 }
 
-function image(from: "jpg" | "png" | "webp", to: "jpg" | "png" | "webp"): Conversion {
+function image(
+  from: "jpg" | "png" | "webp",
+  to: "jpg" | "png" | "webp",
+): Conversion {
   const accept = {
     jpg: "image/jpeg,.jpg,.jpeg",
     png: "image/png,.png",
@@ -124,7 +127,8 @@ const imagesToPdf: Conversion = {
   to: "PDF",
   category: "document",
   title: "JPG / PNG to PDF",
-  description: "Combine one or more images into a single PDF, in the order you choose.",
+  description:
+    "Combine one or more images into a single PDF, in the order you choose.",
   accept: "image/*,.jpg,.jpeg,.png,.webp",
   dropTitle: "Drop images here or click to choose",
   dropHint: "JPG, PNG or WebP. Each image becomes one page.",
@@ -219,9 +223,14 @@ export const conversions: Conversion[] = [
 ];
 
 export const categories: { id: Category; label: string; blurb: string }[] = [
-  { id: "media", label: "Audio & video", blurb: "Extract audio or build a video from sound." },
+  {
+    id: "media",
+    label: "Audio & video",
+    blurb: "Extract audio or build a video from sound.",
+  },
   { id: "document", label: "Documents", blurb: "Move between PDF and images." },
   { id: "image", label: "Images", blurb: "Switch between JPG, PNG and WebP." },
 ];
 
-export const findConversion = (id?: string) => conversions.find((c) => c.id === id);
+export const findConversion = (id?: string) =>
+  conversions.find((c) => c.id === id);

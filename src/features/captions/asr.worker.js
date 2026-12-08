@@ -65,7 +65,7 @@ self.onmessage = async ({ data }) => {
       post({ t: "run", dev: device });
       result = await recognizer(data.audio, data.opts);
     }
-    post({ t: "done", chunks: result.chunks });
+    post({ t: "done", chunks: result.chunks, text: result.text });
   } catch (error) {
     post({ t: "err", m: String(error?.message || error) });
   }

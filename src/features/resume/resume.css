@@ -657,37 +657,202 @@
     max-width: none;
   }
 }
-.resume-progress{padding:16px 18px 15px;border-bottom:1px solid var(--resume-line);background:linear-gradient(125deg,#f8fbfc,#fff)}
-.resume-progress-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.resume-progress-heading>div{display:grid;gap:2px}
-.resume-progress-heading>div>span{color:#27354c;font-size:12px;font-weight:750}
-.resume-progress-heading small{color:#8290a1;font-size:10px}
-.resume-progress-heading strong{color:#147a82;font-size:13px;font-variant-numeric:tabular-nums}
-.resume-progress-track{height:6px;margin-top:10px;overflow:hidden;border-radius:999px;background:#e7edf0}
-.resume-progress-track span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#147a82,#48a695);transition:width .2s ease}
-.resume-progress>p{margin:8px 0 0;color:#8490a0;font-size:10px;line-height:1.5}
-.resume-editor fieldset.resume-form-section{padding:20px 19px 19px}
-.resume-editor fieldset.resume-form-section legend{float:none;width:auto;margin:0 0 13px;padding:0;color:#1f2b42;font-size:15px;letter-spacing:-.015em}
-.resume-editor fieldset.resume-form-section>*{clear:none}
-.resume-editor .resume-form-section label{margin:12px 0 0;color:#59677c;font-size:11px;line-height:1.45}
-.resume-editor .resume-form-section input[type=text],.resume-editor .resume-form-section input[type=email],.resume-editor .resume-form-section input[type=tel],.resume-editor .resume-form-section input[type=url],.resume-editor .resume-form-section textarea{min-height:41px;padding:9px 11px;border:1px solid #d5dce4;border-radius:9px;background:#fff;color:#25324a;font-size:13px;line-height:1.45;box-shadow:0 1px 2px #16233b08;transition:border-color .16s,box-shadow .16s}
-.resume-editor .resume-form-section input::placeholder,.resume-editor .resume-form-section textarea::placeholder{color:#a0aab7;font-size:12px;font-weight:400}
-.resume-editor .resume-form-section input:focus,.resume-editor .resume-form-section textarea:focus{border-color:#438d91;box-shadow:0 0 0 3px #147a8217;outline:0}
-.resume-editor .resume-form-section textarea{min-height:88px;resize:vertical}
-.resume-editor .resume-form-section label:first-of-type{margin-top:0}
-.resume-card{padding:7px 14px 14px;margin:12px 0;border-color:#e0e5eb;border-radius:12px;background:#fbfcfd;box-shadow:0 2px 8px #16233b06}
-.resume-card-top{margin:2px 0 8px}
-.resume-card-top b{color:#344158;font-size:12px}
-.resume-card-top .rghost{border-color:transparent;background:transparent;color:#8b6870}
-.resume-card-top .rghost:hover{border-color:#f1d8dc;background:#fff7f7;color:#b54758}
-.resume-add-btn{display:flex;width:100%;align-items:center;justify-content:center;gap:7px;margin-top:10px;padding:10px 12px;border:1px dashed #b9c7d3;border-radius:10px;background:#f8fafb;color:#52647a;font-size:12px;font-weight:650;cursor:pointer;transition:background .16s,border-color .16s,color .16s}
-.resume-add-btn>span{font-size:16px;line-height:1;color:#147a82}
-.resume-add-btn:hover{border-color:#65a2a4;background:#f1f8f7;color:#1c636a}
-.resume-add-btn:focus-visible{outline:3px solid #b9d7d6;outline-offset:2px}
-.resume-editor .resume-photo-row{padding:10px;border:1px solid #e3e8ed;border-radius:10px;background:#f9fafb}
-.resume-photo-row input[type=file]{max-width:100%;min-width:0;color:#68778b;font-size:11px}
-.resume-photo-row input[type=file]::file-selector-button{margin-right:8px;padding:7px 9px;border:1px solid #d9e0e7;border-radius:7px;background:#fff;color:#46566c;font-size:11px;font-weight:650;cursor:pointer}
-@media(max-width:980px){.resume-progress{border:1px solid var(--resume-line);border-radius:11px;margin:12px 12px 0}}
+.resume-progress {
+  padding: 16px 18px 15px;
+  border-bottom: 1px solid var(--resume-line);
+  background: linear-gradient(125deg, #f8fbfc, #fff);
+}
+.resume-progress-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.resume-progress-heading > div {
+  display: grid;
+  gap: 2px;
+}
+.resume-progress-heading > div > span {
+  color: #27354c;
+  font-size: 12px;
+  font-weight: 750;
+}
+.resume-progress-heading small {
+  color: #8290a1;
+  font-size: 10px;
+}
+.resume-progress-heading strong {
+  color: #147a82;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.resume-progress-track {
+  height: 6px;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e7edf0;
+}
+.resume-progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #147a82, #48a695);
+  transition: width 0.2s ease;
+}
+.resume-progress > p {
+  margin: 8px 0 0;
+  color: #8490a0;
+  font-size: 10px;
+  line-height: 1.5;
+}
+.resume-editor fieldset.resume-form-section {
+  padding: 20px 19px 19px;
+}
+.resume-editor fieldset.resume-form-section legend {
+  float: none;
+  width: auto;
+  margin: 0 0 13px;
+  padding: 0;
+  color: #1f2b42;
+  font-size: 15px;
+  letter-spacing: -0.015em;
+}
+.resume-editor fieldset.resume-form-section > * {
+  clear: none;
+}
+.resume-editor .resume-form-section label {
+  margin: 12px 0 0;
+  color: #59677c;
+  font-size: 11px;
+  line-height: 1.45;
+}
+.resume-editor .resume-form-section input[type="text"],
+.resume-editor .resume-form-section input[type="email"],
+.resume-editor .resume-form-section input[type="tel"],
+.resume-editor .resume-form-section input[type="url"],
+.resume-editor .resume-form-section textarea {
+  min-height: 41px;
+  padding: 9px 11px;
+  border: 1px solid #d5dce4;
+  border-radius: 9px;
+  background: #fff;
+  color: #25324a;
+  font-size: 13px;
+  line-height: 1.45;
+  box-shadow: 0 1px 2px #16233b08;
+  transition:
+    border-color 0.16s,
+    box-shadow 0.16s;
+}
+.resume-editor .resume-form-section input::placeholder,
+.resume-editor .resume-form-section textarea::placeholder {
+  color: #a0aab7;
+  font-size: 12px;
+  font-weight: 400;
+}
+.resume-editor .resume-form-section input:focus,
+.resume-editor .resume-form-section textarea:focus {
+  border-color: #438d91;
+  box-shadow: 0 0 0 3px #147a8217;
+  outline: 0;
+}
+.resume-editor .resume-form-section textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+.resume-editor .resume-form-section label:first-of-type {
+  margin-top: 0;
+}
+.resume-card {
+  padding: 7px 14px 14px;
+  margin: 12px 0;
+  border-color: #e0e5eb;
+  border-radius: 12px;
+  background: #fbfcfd;
+  box-shadow: 0 2px 8px #16233b06;
+}
+.resume-card-top {
+  margin: 2px 0 8px;
+}
+.resume-card-top b {
+  color: #344158;
+  font-size: 12px;
+}
+.resume-card-top .rghost {
+  border-color: transparent;
+  background: transparent;
+  color: #8b6870;
+}
+.resume-card-top .rghost:hover {
+  border-color: #f1d8dc;
+  background: #fff7f7;
+  color: #b54758;
+}
+.resume-add-btn {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px dashed #b9c7d3;
+  border-radius: 10px;
+  background: #f8fafb;
+  color: #52647a;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    background 0.16s,
+    border-color 0.16s,
+    color 0.16s;
+}
+.resume-add-btn > span {
+  font-size: 16px;
+  line-height: 1;
+  color: #147a82;
+}
+.resume-add-btn:hover {
+  border-color: #65a2a4;
+  background: #f1f8f7;
+  color: #1c636a;
+}
+.resume-add-btn:focus-visible {
+  outline: 3px solid #b9d7d6;
+  outline-offset: 2px;
+}
+.resume-editor .resume-photo-row {
+  padding: 10px;
+  border: 1px solid #e3e8ed;
+  border-radius: 10px;
+  background: #f9fafb;
+}
+.resume-photo-row input[type="file"] {
+  max-width: 100%;
+  min-width: 0;
+  color: #68778b;
+  font-size: 11px;
+}
+.resume-photo-row input[type="file"]::file-selector-button {
+  margin-right: 8px;
+  padding: 7px 9px;
+  border: 1px solid #d9e0e7;
+  border-radius: 7px;
+  background: #fff;
+  color: #46566c;
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+}
+@media (max-width: 980px) {
+  .resume-progress {
+    border: 1px solid var(--resume-line);
+    border-radius: 11px;
+    margin: 12px 12px 0;
+  }
+}
 
 /* Clear, consistent controls for inputs that omit an explicit type="text". */
 .resume-editor .resume-form-section input:not([type]),
@@ -821,7 +986,9 @@
   margin: 0 0 10px;
   padding: 0;
   color: #1f2b42;
-  font: 800 15px/1.35 "Trebuchet MS", sans-serif;
+  font:
+    800 15px/1.35 "Trebuchet MS",
+    sans-serif;
   letter-spacing: -0.015em;
 }
 .resume-editor .resume-form-legend::before {
@@ -839,7 +1006,10 @@
 .resume-editor > .resume-form-section > .resume-form-legend + .resume-card {
   margin-top: 0;
 }
-.resume-editor > .resume-form-section > .resume-form-legend + .resume-photo-row {
+.resume-editor
+  > .resume-form-section
+  > .resume-form-legend
+  + .resume-photo-row {
   margin-top: 0;
 }
 .resume-editor .resume-form-section .resume-identity + label {
@@ -883,7 +1053,10 @@
   color: #52647a;
   box-shadow: 0 2px 6px #16233b0a;
   cursor: pointer;
-  transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+  transition:
+    border-color 140ms ease,
+    color 140ms ease,
+    background 140ms ease;
 }
 .resume-icon-btn:hover {
   border-color: #9cbfc0;
@@ -1009,7 +1182,10 @@
   height: 150px;
 }
 .resume-sheet aside h2 {
-  font: 700 15px/1.2 "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  font:
+    700 15px/1.2 "Bricolage Grotesque",
+    "Trebuchet MS",
+    sans-serif;
   color: var(--accent);
   letter-spacing: 0.02em;
   margin-bottom: 12px;
@@ -1061,8 +1237,10 @@
   line-height: 1.6;
 }
 .resume-sheet h1 {
-  font: 800 clamp(2.2rem, 5.2vw, 3.3rem) / 0.95
-    "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  font:
+    800 clamp(2.2rem, 5.2vw, 3.3rem) / 0.95 "Bricolage Grotesque",
+    "Trebuchet MS",
+    sans-serif;
 }
 .resume-sheet h1 span {
   color: var(--tone);
@@ -1077,7 +1255,10 @@
 .resume-section-title {
   gap: 14px;
   margin-bottom: 16px;
-  font: 700 21px/1.2 "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  font:
+    700 21px/1.2 "Bricolage Grotesque",
+    "Trebuchet MS",
+    sans-serif;
 }
 .resume-section-title::after {
   height: 2px;
@@ -1091,7 +1272,10 @@
   flex-wrap: wrap;
 }
 .resume-edu h3 {
-  font: 700 16px/1.3 "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  font:
+    700 16px/1.3 "Bricolage Grotesque",
+    "Trebuchet MS",
+    sans-serif;
 }
 .resume-edu p {
   font-size: 13px;
@@ -1107,7 +1291,10 @@
   box-shadow: 0 12px 24px -18px rgb(22 35 59 / 40%);
 }
 .resume-receipt h3 {
-  font: 800 22px/1.15 "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  font:
+    800 22px/1.15 "Bricolage Grotesque",
+    "Trebuchet MS",
+    sans-serif;
 }
 .resume-receipt ul {
   gap: 9px;

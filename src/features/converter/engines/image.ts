@@ -1,10 +1,5 @@
 import type { Engine } from "../types";
-import {
-  baseName,
-  canvasToBlob,
-  fileToCanvas,
-  throwIfAborted,
-} from "../util";
+import { baseName, canvasToBlob, fileToCanvas, throwIfAborted } from "../util";
 
 const MIME = {
   jpg: "image/jpeg",
@@ -17,7 +12,10 @@ export function imageEngine(target: keyof typeof MIME): Engine {
     async run({ files, options, signal, progress }) {
       const out = [];
       const mime = MIME[target];
-      const quality = Math.min(1, Math.max(0.1, Number(options.quality ?? 90) / 100));
+      const quality = Math.min(
+        1,
+        Math.max(0.1, Number(options.quality ?? 90) / 100),
+      );
       for (let i = 0; i < files.length; i++) {
         throwIfAborted(signal);
         const file = files[i];

@@ -3,6 +3,7 @@ import { Link, NavLink, Route, Routes } from "react-router";
 
 const ResumeBuilder = lazy(() => import("./features/resume/ResumeBuilder"));
 const CaptionTool = lazy(() => import("./features/captions/CaptionTool"));
+const TranscriptTool = lazy(() => import("./features/captions/TranscriptTool"));
 const ConverterTool = lazy(() => import("./features/converter/ConverterTool"));
 
 const tools = [
@@ -20,6 +21,14 @@ const tools = [
     path: "/tools/auto-caption",
     label: "Video",
     kind: "captions",
+  },
+  {
+    name: "Video to Text",
+    description:
+      "Turn a video or audio file into a plain text transcript you can copy or download.",
+    path: "/tools/video-to-text",
+    label: "Video",
+    kind: "transcript",
   },
   {
     name: "Converter",
@@ -64,17 +73,61 @@ function Home() {
               <span className="tool-card-head">
                 <span className="tool-icon" aria-hidden="true">
                   {tool.kind === "resume" ? (
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M7 3.75h7l4 4v12.5H7a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z" />
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M14 3.75v4h4M8.5 12h7M8.5 15.5h7M8.5 9h2" />
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.7"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M7 3.75h7l4 4v12.5H7a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z"
+                      />
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M14 3.75v4h4M8.5 12h7M8.5 15.5h7M8.5 9h2"
+                      />
+                    </svg>
+                  ) : tool.kind === "transcript" ? (
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.7"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M5 6.5h14M5 11h14M5 15.5h9M5 20h5"
+                      />
                     </svg>
                   ) : tool.kind === "converter" ? (
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M4 8h13m0 0-3-3m3 3-3 3M20 16H7m0 0 3-3m-3 3 3 3" />
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.7"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M4 8h13m0 0-3-3m3 3-3 3M20 16H7m0 0 3-3m-3 3 3 3"
+                      />
                     </svg>
                   ) : (
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M4 13v-2m4 6V7m4 12V5m4 12V7m4 6v-2" />
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.7"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M4 13v-2m4 6V7m4 12V5m4 12V7m4 6v-2"
+                      />
                     </svg>
                   )}
                 </span>
@@ -93,7 +146,9 @@ function Home() {
             aria-label="More tools coming soon"
           >
             <span className="tool-card-head">
-              <span className="tool-icon" aria-hidden="true">＋</span>
+              <span className="tool-icon" aria-hidden="true">
+                ＋
+              </span>
               <span className="tool-card-number">+</span>
             </span>
             <span className="tool-tag">In the works</span>
@@ -146,6 +201,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/tools/resume-builder" element={<ResumeBuilder />} />
           <Route path="/tools/auto-caption" element={<CaptionTool />} />
+          <Route path="/tools/video-to-text" element={<TranscriptTool />} />
           <Route path="/tools/converter" element={<ConverterTool />} />
           <Route path="/tools/converter/:pair" element={<ConverterTool />} />
           <Route path="*" element={<NotFound />} />

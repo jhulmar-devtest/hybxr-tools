@@ -2,12 +2,7 @@ import * as pdfjs from "pdfjs-dist";
 import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 import { PDFDocument } from "pdf-lib";
 import type { Engine, OutputFile } from "../types";
-import {
-  baseName,
-  canvasToBlob,
-  fileToCanvas,
-  throwIfAborted,
-} from "../util";
+import { baseName, canvasToBlob, fileToCanvas, throwIfAborted } from "../util";
 
 pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
 
@@ -25,7 +20,9 @@ export function parsePageRange(input: string, total: number): number[] {
     const a = m[1] ? Number(m[1]) : 1;
     const b = m[2] ? (m[3] ? Number(m[3]) : total) : a;
     if (a < 1 || b < a || b > total) {
-      throw new Error(`This PDF has ${total} page${total === 1 ? "" : "s"}. Check "${token}".`);
+      throw new Error(
+        `This PDF has ${total} page${total === 1 ? "" : "s"}. Check "${token}".`,
+      );
     }
     for (let p = a; p <= b; p++) pages.add(p);
   }
@@ -40,14 +37,18 @@ export function pdfToImageEngine(target: "jpg" | "png"): Engine {
     async run({ files, options, signal, progress }) {
       const file = files[0];
       progress(null, "Opening PDF…");
-      const task = pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) });
+      const task = pdfjs.getDocument({
+        data: new Uint8Array(await file.arrayBuffer()),
+      });
       let doc: pdfjs.PDFDocumentProxy;
       try {
         doc = await task.promise;
       } catch (error) {
         const name = (error as { name?: string })?.name;
         if (name === "PasswordException") {
-          throw new Error("This PDF is password-protected. Remove the password first, then try again.");
+          throw new Error(
+            "This PDF is password-protected. Remove the password first, then try again.",
+          );
         }
         throw new Error("This file doesn't look like a valid PDF.");
       }
@@ -60,7 +61,10 @@ export function pdfToImageEngine(target: "jpg" | "png"): Engine {
         const out: OutputFile[] = [];
         for (let i = 0; i < pages.length; i++) {
           throwIfAborted(signal);
-          progress(i / pages.length, `Rendering page ${pages[i]} of ${doc.numPages}…`);
+          progress(
+            i / pages.length,
+            `Rendering page ${pages[i]} of ${doc.numPages}…`,
+          );
           const page = await doc.getPage(pages[i]);
           const base = page.getViewport({ scale: 1 });
           let scale = dpi / 72;
@@ -73,11 +77,19 @@ export function pdfToImageEngine(target: "jpg" | "png"): Engine {
           const canvas = document.createElement("canvas");
           canvas.width = Math.max(1, Math.floor(viewport.width));
           canvas.height = Math.max(1, Math.floor(viewport.height));
-          await page.render({ canvas, viewport, background: "#ffffff" }).promise;
-          const blob = await canvasToBlob(canvas, mime, target === "jpg" ? quality : undefined);
+          await page.render({ canvas, viewport, background: "#ffffff" })
+            .promise;
+          const blob = await canvasToBlob(
+            canvas,
+            mime,
+            target === "jpg" ? quality : undefined,
+          );
           canvas.width = 0;
           page.cleanup();
-          const suffix = pages.length === 1 && doc.numPages === 1 ? "" : `-page-${String(pages[i]).padStart(digits, "0")}`;
+          const suffix =
+            pages.length === 1 && doc.numPages === 1
+              ? ""
+              : `-page-${String(pages[i]).padStart(digits, "0")}`;
           out.push({ name: `${baseName(file.name)}${suffix}.${target}`, blob });
         }
         progress(1);
@@ -118,14 +130,21 @@ export function imagesToPdfEngine(): Engine {
           asJpeg ? (compress ? 0.8 : 0.92) : undefined,
         );
         const bytes = new Uint8Array(await blob.arrayBuffer());
-        const image = asJpeg ? await pdf.embedJpg(bytes) : await pdf.embedPng(bytes);
+        const image = asJpeg
+          ? await pdf.embedJpg(bytes)
+          : await pdf.embedPng(bytes);
         const { width: iw, height: ih } = image;
         canvas.width = 0;
 
         if (pageSize === "fit") {
           // 96 px per inch → 72 pt per inch
           const page = pdf.addPage([iw * 0.75, ih * 0.75]);
-          page.drawImage(image, { x: 0, y: 0, width: iw * 0.75, height: ih * 0.75 });
+          page.drawImage(image, {
+            x: 0,
+            y: 0,
+            width: iw * 0.75,
+            height: ih * 0.75,
+          });
         } else {
           const [w, h] = PAGE_SIZES[pageSize === "letter" ? "letter" : "a4"];
           const landscape = iw > ih;
@@ -136,14 +155,29 @@ export function imagesToPdfEngine(): Engine {
           const dw = iw * k;
           const dh = ih * k;
           const page = pdf.addPage([pw, ph]);
-          page.drawImage(image, { x: (pw - dw) / 2, y: (ph - dh) / 2, width: dw, height: dh });
+          page.drawImage(image, {
+            x: (pw - dw) / 2,
+            y: (ph - dh) / 2,
+            width: dw,
+            height: dh,
+          });
         }
       }
       progress(null, "Building PDF…");
       const saved = await pdf.save();
       progress(1);
-      const name = files.length === 1 ? `${baseName(files[0].name)}.pdf` : "combined-images.pdf";
-      return [{ name, blob: new Blob([saved as unknown as BlobPart], { type: "application/pdf" }) }];
+      const name =
+        files.length === 1
+          ? `${baseName(files[0].name)}.pdf`
+          : "combined-images.pdf";
+      return [
+        {
+          name,
+          blob: new Blob([saved as unknown as BlobPart], {
+            type: "application/pdf",
+          }),
+        },
+      ];
     },
   };
 }

@@ -1,32 +1,20 @@
-import { Suspense, lazy, useEffect } from "react";
+import { Suspense, lazy } from "react";
 import { Link, NavLink, useParams } from "react-router";
+import { usePageMeta } from "../../usePageMeta";
 import { categories, conversions, findConversion } from "./conversions";
 import type { Conversion } from "./types";
 
 const ConversionWorkspace = lazy(() => import("./ConversionWorkspace"));
 
-function usePageMeta(title: string, description: string) {
-  useEffect(() => {
-    const previousTitle = document.title;
-    document.title = title;
-    let meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-    const created = !meta;
-    if (!meta) {
-      meta = document.createElement("meta");
-      meta.name = "description";
-      document.head.appendChild(meta);
-    }
-    const previousDescription = meta.content;
-    meta.content = description;
-    return () => {
-      document.title = previousTitle;
-      if (created) meta?.remove();
-      else if (meta) meta.content = previousDescription;
-    };
-  }, [title, description]);
-}
-
-function Shell({ children, title, sub }: { children: React.ReactNode; title: string; sub: string }) {
+function Shell({
+  children,
+  title,
+  sub,
+}: {
+  children: React.ReactNode;
+  title: string;
+  sub: string;
+}) {
   return (
     <div className="min-h-[calc(100vh-125px)] bg-[#f1f2f5] px-2 py-4 text-slate-900 sm:px-4 sm:py-6 lg:px-8">
       <div className="mx-auto mb-5 w-full max-w-[1440px] px-2 sm:px-0">
@@ -37,7 +25,9 @@ function Shell({ children, title, sub }: { children: React.ReactNode; title: str
           <span aria-hidden="true">←</span> All tools
         </Link>
         <p className="eyebrow mb-1">Files · Tool 03</p>
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{title}</h1>
+        <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+          {title}
+        </h1>
         <p className="mt-1 max-w-2xl text-sm text-slate-500">{sub}</p>
       </div>
       <div className="mx-auto w-full max-w-[1440px]">{children}</div>
@@ -53,10 +43,17 @@ function PairCard({ c }: { c: Conversion }) {
     >
       <span className="flex items-center gap-2 text-base font-bold tracking-tight text-slate-900">
         <span>{c.from}</span>
-        <span aria-hidden="true" className="text-teal-600 transition group-hover:translate-x-0.5">→</span>
+        <span
+          aria-hidden="true"
+          className="text-teal-600 transition group-hover:translate-x-0.5"
+        >
+          →
+        </span>
         <span>{c.to}</span>
       </span>
-      <span className="mt-1.5 text-xs leading-5 text-slate-500">{c.description}</span>
+      <span className="mt-1.5 text-xs leading-5 text-slate-500">
+        {c.description}
+      </span>
     </Link>
   );
 }
@@ -75,15 +72,20 @@ function Index() {
         {categories.map((cat) => (
           <section key={cat.id} aria-labelledby={`cat-${cat.id}`}>
             <div className="mb-3 px-1">
-              <h2 id={`cat-${cat.id}`} className="text-base font-bold tracking-tight text-slate-900">
+              <h2
+                id={`cat-${cat.id}`}
+                className="text-base font-bold tracking-tight text-slate-900"
+              >
                 {cat.label}
               </h2>
               <p className="text-xs text-slate-500">{cat.blurb}</p>
             </div>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {conversions.filter((c) => c.category === cat.id).map((c) => (
-                <PairCard key={c.id} c={c} />
-              ))}
+              {conversions
+                .filter((c) => c.category === cat.id)
+                .map((c) => (
+                  <PairCard key={c.id} c={c} />
+                ))}
             </div>
           </section>
         ))}
@@ -99,11 +101,22 @@ function Page({ conv }: { conv: Conversion }) {
   );
   return (
     <Shell title={conv.title} sub={conv.description}>
-      <Suspense fallback={<div className="p-10 text-center text-sm text-slate-500" role="status">Opening converter…</div>}>
+      <Suspense
+        fallback={
+          <div
+            className="p-10 text-center text-sm text-slate-500"
+            role="status"
+          >
+            Opening converter…
+          </div>
+        }
+      >
         <ConversionWorkspace key={conv.id} conv={conv} />
       </Suspense>
       <nav aria-label="More converters" className="mt-8 px-1">
-        <p className="mb-2 text-xs font-semibold text-slate-500">More converters</p>
+        <p className="mb-2 text-xs font-semibold text-slate-500">
+          More converters
+        </p>
         <div className="flex flex-wrap gap-2">
           {conversions.map((c) => (
             <NavLink
@@ -111,14 +124,20 @@ function Page({ conv }: { conv: Conversion }) {
               to={`/tools/converter/${c.id}`}
               className={({ isActive }) =>
                 `rounded-full px-3 py-1.5 text-xs font-medium shadow-sm transition ${
-                  isActive ? "bg-teal-600 text-white" : "bg-white text-slate-600 hover:text-teal-700"
+                  isActive
+                    ? "bg-teal-600 text-white"
+                    : "bg-white text-slate-600 hover:text-teal-700"
                 }`
               }
             >
               {c.from} → {c.to}
             </NavLink>
           ))}
-          <NavLink to="/tools/converter" end className="rounded-full bg-white px-3 py-1.5 text-xs font-medium text-slate-600 shadow-sm transition hover:text-teal-700">
+          <NavLink
+            to="/tools/converter"
+            end
+            className="rounded-full bg-white px-3 py-1.5 text-xs font-medium text-slate-600 shadow-sm transition hover:text-teal-700"
+          >
             All converters
           </NavLink>
         </div>

@@ -226,6 +226,12 @@ a {
   border-color: #d5dce9;
   background: #fff;
 }
+.tool-card-transcript {
+  --tool-accent: #a2563f;
+  --tool-tile: #f6e9e4;
+  border-color: #e9d6cf;
+  background: #fff;
+}
 .tool-card[href]:hover {
   transform: translateY(-3px);
   border-color: var(--tool-accent);
