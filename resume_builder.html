@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume Builder</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16233B;--accent:#F0A53A;--tone:#0F7C83;--ui:#16233B;--mute:#5E6B7E;--line:#DDE1E8;--bg:#F1F2F5;
+--head:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"Public Sans","Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 14.5px/1.55 var(--body);background:var(--bg);color:var(--ui)}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #F0A53A;outline-offset:2px}
+.app{display:grid;grid-template-columns:420px 1fr;min-height:100vh}
+
+/* editor */
+.editor{background:#fff;border-right:1px solid var(--line);height:100vh;overflow-y:auto;position:sticky;top:0}
+.bar{position:sticky;top:0;z-index:2;background:#fff;padding:18px 22px 14px;border-bottom:1px solid var(--line)}
+.bar h1{font:800 22px/1.1 var(--head);letter-spacing:-.02em}
+.bar p{color:var(--mute);font-size:13px;margin:2px 0 12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1.5px solid var(--ui);background:#fff;border-radius:8px;padding:7px 14px;font-weight:600;cursor:pointer}
+.btn:hover{background:#EEF0F4}
+.btn.primary{background:var(--ui);color:#fff}.btn.primary:hover{background:#2B3B57}
+.btn.small{padding:4px 10px;font-size:13px}
+.btn.ghost{border-color:var(--line);color:var(--mute)}
+fieldset{border:0;padding:20px 22px;border-bottom:1px solid var(--line)}
+legend{font:800 16px/1.2 var(--head);padding:0;margin-bottom:12px;float:left;width:100%}
+fieldset>*{clear:both}
+label{display:block;font-size:12.5px;font-weight:600;color:var(--mute);margin:10px 0 3px}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;border:1.5px solid var(--line);border-radius:7px;padding:7px 10px;background:#fff}
+input:focus,textarea:focus{border-color:var(--ui)}
+textarea{resize:vertical;min-height:70px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{border:1.5px solid var(--line);border-radius:10px;padding:4px 14px 14px;margin-bottom:10px;background:#FAFBFC}
+.card .top{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.card .top b{font-size:13px}
+.swatches{display:flex;gap:10px}
+.sw{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line);cursor:pointer}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--ui)}
+.hint{font-size:12px;color:var(--mute);margin-top:4px}
+.photo-row{display:flex;gap:12px;align-items:center}
+
+/* preview */
+.stage{padding:32px 24px;overflow-x:auto}
+.sheet{width:100%;max-width:860px;margin:0 auto;min-height:1100px;background:#fff;display:grid;grid-template-columns:270px 1fr;box-shadow:0 20px 50px -28px rgba(22,35,59,.5);color:var(--ink)}
+.sheet aside{background:var(--ink);color:#E8ECF3;padding:34px 26px;display:flex;flex-direction:column;gap:26px}
+.sheet .photo{width:132px;height:132px;border-radius:50%;object-fit:cover;border:4px solid var(--accent);display:block}
+.sheet .initials{width:132px;height:132px;border-radius:50%;border:4px solid var(--accent);display:grid;place-items:center;font:800 40px var(--head);color:var(--accent)}
+.sheet aside h2{font:800 14px/1.2 var(--head);color:var(--accent);margin-bottom:9px}
+.sheet .contact{list-style:none;display:grid;gap:8px;font-size:13px;overflow-wrap:anywhere}
+.sheet .contact span{display:block;color:#9FB0C8;font-size:11.5px}
+.sheet .links{display:flex;flex-wrap:wrap;gap:6px}
+.sheet .links a,.sheet .links span{font-size:12.5px;font-weight:500;color:#fff;text-decoration:none;padding:4px 12px;border:1px solid rgba(255,255,255,.35);border-radius:99px}
+.sheet .sg+.sg{margin-top:13px}
+.sheet .sg h3{font-size:12.5px;color:#fff;margin-bottom:5px}
+.sheet .chips{display:flex;flex-wrap:wrap;gap:5px;list-style:none}
+.sheet .chips li{font-size:12px;background:rgba(255,255,255,.14);padding:2px 9px;border-radius:5px}
+.sheet main{padding:42px 40px}
+.sheet h1{font:800 clamp(2.2rem,5vw,3.4rem)/.95 var(--head);letter-spacing:-.03em;overflow-wrap:anywhere}
+.sheet h1 span{display:block;color:var(--tone)}
+.sheet .role{margin-top:12px;font-size:16px;color:var(--mute)}
+.sheet section{margin-top:30px}
+.sheet h2.t{font:800 19px/1.2 var(--head);display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sheet h2.t::after{content:"";flex:1;height:2px;background:#E3E6EB}
+.sheet .prof{white-space:pre-line}
+.sheet .edu{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:10px}
+.sheet .edu h3{font:800 16px/1.3 var(--head)}.sheet .edu p{color:var(--mute);font-size:13.5px}
+.sheet .badge{font-weight:600;font-size:12.5px;background:color-mix(in srgb,var(--tone) 14%,#fff);color:var(--tone);padding:3px 11px;border-radius:99px;white-space:nowrap}
+.sheet .receipt{position:relative;background:#FFFDF6;border:1px solid #EADFC4;padding:20px 22px 26px;margin-bottom:22px}
+.sheet .receipt::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-9px;height:10px;background:linear-gradient(-45deg,transparent 7px,#FFFDF6 0) 0 0/14px 10px,linear-gradient(45deg,transparent 7px,#FFFDF6 0) 0 0/14px 10px;background-repeat:repeat-x;filter:drop-shadow(0 1px 0 #EADFC4)}
+.sheet .receipt h3{font:800 21px/1.15 var(--head)}
+.sheet .receipt .sub{font-weight:600;color:var(--tone)}
+.sheet .receipt .rl{font-size:13px;color:var(--mute);font-style:italic;margin-bottom:8px}
+.sheet .receipt ul{list-style:none;border-top:2px dashed #D9CCA9;padding-top:10px;display:grid;gap:7px}
+.sheet .receipt li{padding-left:16px;position:relative}
+.sheet .receipt li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:2px;background:var(--accent)}
+.sheet .pro{display:flex;flex-wrap:wrap;gap:7px;list-style:none}
+.sheet .pro li{border:1.5px solid var(--ink);border-radius:99px;padding:2px 13px;font-size:13px;font-weight:500}
+.sheet .empty{color:#9AA4B3;font-style:italic}
+
+@media (max-width:1000px){
+  .app{grid-template-columns:1fr}.editor{height:auto;position:static}.bar{position:static}
+}
+@media (max-width:700px){.sheet{grid-template-columns:1fr;min-width:0}.stage{padding:16px 0}}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}.editor{display:none}.app{display:block}
+  .stage{padding:0;overflow:visible}.sheet{box-shadow:none;max-width:none;min-height:297mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet section,.sheet .receipt{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="editor">
+    <div class="bar">
+      <h1>Resume Builder</h1>
+      <p>Edit on the left, see the result on the right. Your work saves in this browser.</p>
+      <div class="actions">
+        <button class="btn primary" id="print">Save as PDF</button>
+        <button class="btn" id="sample">Load sample</button>
+        <button class="btn ghost" id="clear">Clear all</button>
+      </div>
+    </div>
+
+    <fieldset><legend>Look</legend>
+      <div class="swatches" id="themes" role="group" aria-label="Color theme"></div>
+    </fieldset>
+
+    <fieldset><legend>About you</legend>
+      <div class="photo-row">
+        <input type="file" id="photo" accept="image/*" aria-label="Upload photo">
+        <button class="btn small ghost" id="nophoto" type="button">Remove photo</button>
+      </div>
+      <label for="name">Full name</label><input type="text" id="name" data-k="name">
+      <label for="headline">Headline</label><input type="text" id="headline" data-k="headline">
+      <label for="profile">Profile</label><textarea id="profile" data-k="profile" rows="5"></textarea>
+    </fieldset>
+
+    <fieldset><legend>Contact</legend>
+      <label for="phone">Phone</label><input type="tel" id="phone" data-k="phone">
+      <label for="email">Email</label><input type="email" id="email" data-k="email">
+      <label for="location">Location</label><input type="text" id="location" data-k="location">
+      <label>Links</label><div id="l-links"></div>
+      <button class="btn small" data-add="links" type="button">Add link</button>
+    </fieldset>
+
+    <fieldset><legend>Education</legend>
+      <div id="l-edu"></div><button class="btn small" data-add="edu" type="button">Add education</button>
+    </fieldset>
+
+    <fieldset><legend>Projects &amp; experience</legend>
+      <div id="l-proj"></div><button class="btn small" data-add="proj" type="button">Add project</button>
+    </fieldset>
+
+    <fieldset><legend>Technical skills</legend>
+      <div id="l-skills"></div><button class="btn small" data-add="skills" type="button">Add skill group</button>
+    </fieldset>
+
+    <fieldset><legend>Professional skills</legend>
+      <label for="soft">Separate with commas</label><textarea id="soft" data-k="soft" rows="2"></textarea>
+    </fieldset>
+  </div>
+
+  <div class="stage"><div class="sheet" id="sheet" aria-live="polite"></div></div>
+</div>
+
+<script>
+const THEMES=[["#16233B","#F0A53A","#0F7C83"],["#2D2A4A","#F08A84","#B8433D"],["#12372A","#E0B84C","#2E7D5B"],["#3B1F2B","#6CC3B8","#8B3A57"],["#1F2933","#7FB3FF","#2F6FD0"]];
+const SAMPLE={theme:0,photo:"",name:"Alex Rivera",headline:"Junior web developer",
+profile:"Recent graduate who enjoys turning everyday problems into simple, reliable web tools. Comfortable working in a team, testing my own work and learning new tools quickly.",
+phone:"0900 000 0000",email:"alex.rivera@example.com",location:"Your City, Country",
+links:[{label:"GitHub",url:"github.com/yourname"},{label:"Portfolio",url:""}],
+edu:[{degree:"Bachelor of Science in Information Technology",school:"Your University",date:"Expected 2027"}],
+proj:[{title:"Inventory Tracker",sub:"Web app for a small shop",role:"Team project · Lead developer",bullets:"Built the stock list, low-stock alerts and daily sales report.\nDesigned the database and tested each feature before release."}],
+skills:[{group:"Web development",items:"HTML, CSS, JavaScript"},{group:"Tools",items:"Git, GitHub"}],
+soft:"Problem-solving, Collaboration, Time management"};
+const BLANK={theme:0,photo:"",name:"",headline:"",profile:"",phone:"",email:"",location:"",links:[],edu:[],proj:[],skills:[],soft:""};
+const NEW={links:{label:"",url:""},edu:{degree:"",school:"",date:""},proj:{title:"",sub:"",role:"",bullets:""},skills:{group:"",items:""}};
+const FIELDS={
+ links:[["label","Label","text"],["url","URL","text"]],
+ edu:[["degree","Degree or course","text"],["school","School","text"],["date","Dates (e.g. Expected 2027)","text"]],
+ proj:[["title","Project name","text"],["sub","What it is","text"],["role","Your role","text"],["bullets","What you did (one per line)","area"]],
+ skills:[["group","Group name","text"],["items","Skills, separated by commas","text"]]};
+const TITLE={links:"Link",edu:"Education",proj:"Project",skills:"Group"};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const split=s=>String(s||"").split(/,/).map(x=>x.trim()).filter(Boolean);
+const href=u=>{u=(u||"").trim();return !u?"":/^https?:\/\//i.test(u)?u:"https://"+u.replace(/^[a-z]+:\/\//i,"")};
+let d;
+try{d=JSON.parse(localStorage.getItem("resume-builder-v1"))}catch(e){}
+if(!d)d=structuredClone(SAMPLE);
+const save=()=>{try{localStorage.setItem("resume-builder-v1",JSON.stringify(d))}catch(e){}};
+
+function theme(){const t=THEMES[d.theme]||THEMES[0],r=document.documentElement.style;
+ r.setProperty("--ink",t[0]);r.setProperty("--accent",t[1]);r.setProperty("--tone",t[2]);
+ document.querySelectorAll(".sw").forEach((b,i)=>b.setAttribute("aria-pressed",i==d.theme))}
+
+function preview(){
+ const nm=d.name.trim(),parts=nm.split(/\s+/),first=parts.slice(0,-1).join(" "),last=parts.length>1?parts.slice(-1)[0]:"";
+ const ini=parts.filter(Boolean).slice(0,2).map(p=>p[0]).join("").toUpperCase()||"?";
+ const contact=[["Phone",d.phone,"tel:"+d.phone.replace(/\s/g,"")],["Email",d.email,"mailto:"+d.email],["Location",d.location,""]].filter(c=>c[1].trim())
+  .map(c=>`<li><span>${c[0]}</span>${c[2]?`<a href="${esc(c[2])}" style="color:inherit">${esc(c[1])}</a>`:esc(c[1])}</li>`).join("");
+ const links=d.links.filter(l=>l.label.trim()).map(l=>href(l.url)?`<a href="${esc(href(l.url))}">${esc(l.label)}</a>`:`<span>${esc(l.label)}</span>`).join("");
+ const skills=d.skills.filter(s=>s.group.trim()||s.items.trim()).map(s=>`<div class="sg"><h3>${esc(s.group)}</h3><ul class="chips">${split(s.items).map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`).join("");
+ const edu=d.edu.filter(e=>e.degree||e.school).map(e=>`<div class="edu"><div><h3>${esc(e.degree)}</h3><p>${esc(e.school)}</p></div>${e.date?`<span class="badge">${esc(e.date)}</span>`:""}</div>`).join("");
+ const proj=d.proj.filter(p=>p.title||p.bullets).map(p=>`<article class="receipt"><h3>${esc(p.title)}</h3>${p.sub?`<p class="sub">${esc(p.sub)}</p>`:""}${p.role?`<p class="rl">${esc(p.role)}</p>`:""}<ul>${p.bullets.split("\n").filter(b=>b.trim()).map(b=>`<li>${esc(b.trim())}</li>`).join("")}</ul></article>`).join("");
+ const soft=split(d.soft).map(s=>`<li>${esc(s)}</li>`).join("");
+ const sec=(t,h)=>h?`<section><h2 class="t">${t}</h2>${h}</section>`:"";
+ $("#sheet").innerHTML=`<aside>${d.photo?`<img class="photo" alt="" src="${d.photo}">`:`<div class="initials">${esc(ini)}</div>`}
+ ${contact?`<div><h2>Contact</h2><ul class="contact">${contact}</ul></div>`:""}
+ ${links?`<div><h2>Find me online</h2><div class="links">${links}</div></div>`:""}
+ ${skills?`<div><h2>Technical skills</h2>${skills}</div>`:""}</aside>
+ <main><header><h1>${nm?`${esc(first)}${first?" ":""}${last?`<span>${esc(last)}</span>`:""}`:'<span class="empty" style="color:#9AA4B3">Your name</span>'}</h1>${d.headline?`<p class="role">${esc(d.headline)}</p>`:""}</header>
+ ${sec("Profile",d.profile.trim()?`<p class="prof">${esc(d.profile)}</p>`:"")}${sec("Education",edu)}${sec("Projects &amp; experience",proj)}${sec("Professional skills",soft?`<ul class="pro">${soft}</ul>`:"")}</main>`;
+}
+
+function lists(){
+ for(const k in FIELDS){
+  $("#l-"+k).innerHTML=d[k].map((it,i)=>`<div class="card"><div class="top"><b>${TITLE[k]} ${i+1}</b><button class="btn small ghost" data-del="${k}:${i}" type="button" aria-label="Remove ${TITLE[k]} ${i+1}">Remove</button></div>`+
+   FIELDS[k].map(([f,lab,t])=>{const id=`${k}-${i}-${f}`;return `<label for="${id}">${lab}</label>`+(t=="area"?`<textarea id="${id}" rows="4" data-l="${k}" data-i="${i}" data-f="${f}">${esc(it[f])}</textarea>`:`<input type="text" id="${id}" value="${esc(it[f])}" data-l="${k}" data-i="${i}" data-f="${f}">`)}).join("")+`</div>`).join("");
+ }
+}
+function fields(){document.querySelectorAll("[data-k]").forEach(e=>e.value=d[e.dataset.k]||"")}
+function all(){fields();lists();theme();preview()}
+
+document.addEventListener("input",e=>{const t=e.target;
+ if(t.dataset.k){d[t.dataset.k]=t.value}
+ else if(t.dataset.l){d[t.dataset.l][t.dataset.i][t.dataset.f]=t.value}
+ else return; preview();save()});
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.add){d[t.dataset.add].push({...NEW[t.dataset.add]});lists();preview();save();
+  const last=document.querySelector(`#l-${t.dataset.add} .card:last-child input,#l-${t.dataset.add} .card:last-child textarea`);last&&last.focus()}
+ if(t.dataset.del){const[k,i]=t.dataset.del.split(":");d[k].splice(+i,1);lists();preview();save()}});
+$("#themes").innerHTML=THEMES.map((t,i)=>`<button class="sw" type="button" aria-label="Theme ${i+1}" style="background:linear-gradient(135deg,${t[0]} 55%,${t[1]} 55%)" data-theme="${i}"></button>`).join("");
+$("#themes").addEventListener("click",e=>{const b=e.target.closest("[data-theme]");if(b){d.theme=+b.dataset.theme;theme();save()}});
+$("#photo").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;
+ const img=new Image,url=URL.createObjectURL(f);
+ img.onload=()=>{const s=Math.min(img.width,img.height),c=document.createElement("canvas");c.width=c.height=400;
+  c.getContext("2d").drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,400,400);
+  d.photo=c.toDataURL("image/jpeg",.85);URL.revokeObjectURL(url);preview();save()};img.src=url});
+$("#nophoto").onclick=()=>{d.photo="";$("#photo").value="";preview();save()};
+$("#print").onclick=()=>window.print();
+$("#sample").onclick=()=>{if(confirm("Replace your current resume with the sample?")){d=structuredClone(SAMPLE);all();save()}};
+$("#clear").onclick=()=>{if(confirm("Clear everything and start from a blank resume?")){d=structuredClone(BLANK);all();save()}};
+all();
+</script>
+</body>
+</html>

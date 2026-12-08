@@ -1,0 +1,6 @@
+.caption-tool .h{display:none!important}
+.caption-tool #drop.on{border-color:#818cf8;background:#eef2ff}
+.caption-tool #pc{position:absolute;inset:0;height:100%;pointer-events:none}
+.caption-tool .tab.on{background:#fff;color:#312e81;box-shadow:0 1px 3px #0f172a1a}
+.caption-tool .cue.now{border-color:#818cf8;background:#eef2ff;box-shadow:0 0 0 3px #e0e7ff}
+@media(prefers-color-scheme:dark){.caption-tool #drop.on{border-color:#818cf8;background:#1e1b4b}.caption-tool .tab.on{background:#334155;color:#fff}.caption-tool .cue.now{border-color:#818cf8;background:#1e1b4b;box-shadow:0 0 0 3px #312e8155}}
