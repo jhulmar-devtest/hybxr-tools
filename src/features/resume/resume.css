@@ -985,3 +985,168 @@
     display: none !important;
   }
 }
+
+/* Match the attached resume's editorial sheet while retaining each theme. */
+.resume-tool {
+  --resume-bg: #fbfaf7;
+  font-family: "Public Sans", "Segoe UI", Arial, sans-serif;
+}
+.resume-sheet {
+  grid-template-columns: 30% minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow:
+    0 1px 0 var(--resume-line),
+    0 24px 60px -30px rgb(22 35 59 / 35%);
+}
+.resume-sheet > aside {
+  padding: 40px 30px;
+  gap: 32px;
+}
+.resume-photo,
+.resume-initials {
+  width: 150px;
+  height: 150px;
+}
+.resume-sheet aside h2 {
+  font: 700 15px/1.2 "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+  margin-bottom: 12px;
+}
+.resume-contact {
+  gap: 10px;
+  font-size: 14px;
+}
+.resume-contact span {
+  color: #9fb0c8;
+  font-size: 12px;
+}
+.resume-contact a {
+  border-bottom: 1px solid rgb(255 255 255 / 25%);
+}
+.resume-contact a:hover {
+  border-bottom-color: var(--accent);
+}
+.resume-links {
+  gap: 8px;
+}
+.resume-links a,
+.resume-links span {
+  padding: 6px 14px;
+  font-size: 13px;
+  border-color: rgb(255 255 255 / 30%);
+}
+.resume-links a:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--ink);
+}
+.resume-skill-group h3 {
+  margin-bottom: 7px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.resume-chips {
+  gap: 6px;
+}
+.resume-chips li {
+  padding: 3px 10px;
+  background: color-mix(in srgb, var(--ink) 72%, #fff);
+  font-size: 12px;
+}
+.resume-sheet > main {
+  padding: 42px 36px 44px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.resume-sheet h1 {
+  font: 800 clamp(2.2rem, 5.2vw, 3.3rem) / 0.95
+    "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+}
+.resume-sheet h1 span {
+  color: var(--tone);
+}
+.resume-role {
+  margin-top: 16px;
+  font-size: 16px;
+}
+.resume-sheet section {
+  margin-top: 34px;
+}
+.resume-section-title {
+  gap: 14px;
+  margin-bottom: 16px;
+  font: 700 21px/1.2 "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+}
+.resume-section-title::after {
+  height: 2px;
+  background: var(--resume-line);
+}
+.resume-profile {
+  max-width: 62ch;
+}
+.resume-edu {
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.resume-edu h3 {
+  font: 700 16px/1.3 "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+}
+.resume-edu p {
+  font-size: 13px;
+}
+.resume-badge {
+  padding: 4px 12px;
+  background: color-mix(in srgb, var(--tone) 14%, #fff);
+  font-size: 12px;
+}
+.resume-receipt {
+  padding: 24px 26px 32px;
+  margin-top: 4px;
+  box-shadow: 0 12px 24px -18px rgb(22 35 59 / 40%);
+}
+.resume-receipt h3 {
+  font: 800 22px/1.15 "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+}
+.resume-receipt ul {
+  gap: 9px;
+  font-size: 13px;
+}
+.resume-pro-skills {
+  gap: 8px;
+}
+.resume-pro-skills li {
+  padding: 3px 14px;
+  font-size: 13px;
+}
+
+@media print {
+  .resume-tool {
+    background: #fff;
+    font-size: 12.5px;
+    padding: 0;
+  }
+  .resume-sheet {
+    width: 210mm;
+    min-height: 297mm;
+    grid-template-columns: 30% minmax(0, 1fr);
+    overflow: visible;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .resume-sheet > main {
+    padding: 34px 36px;
+  }
+  .resume-sheet section {
+    margin-top: 26px;
+    break-inside: avoid;
+  }
+  .resume-sheet > aside,
+  .resume-badge,
+  .resume-receipt,
+  .resume-chips li {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
