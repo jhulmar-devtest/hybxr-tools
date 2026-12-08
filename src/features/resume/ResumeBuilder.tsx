@@ -186,10 +186,10 @@ export default function ResumeBuilder() {
     (essentials.filter(Boolean).length / essentials.length) * 100,
   );
   const group = (title: string, children: ReactNode) => (
-    <fieldset className="resume-form-section">
-      <legend>{title}</legend>
+    <section className="resume-form-section" aria-label={title}>
+      <h2 className="resume-form-legend">{title}</h2>
       {children}
-    </fieldset>
+    </section>
   );
 
   return (

@@ -613,3 +613,177 @@
 .resume-photo-row input[type=file]{max-width:100%;min-width:0;color:#68778b;font-size:11px}
 .resume-photo-row input[type=file]::file-selector-button{margin-right:8px;padding:7px 9px;border:1px solid #d9e0e7;border-radius:7px;background:#fff;color:#46566c;font-size:11px;font-weight:650;cursor:pointer}
 @media(max-width:980px){.resume-progress{border:1px solid var(--resume-line);border-radius:11px;margin:12px 12px 0}}
+
+/* Clear, consistent controls for inputs that omit an explicit type="text". */
+.resume-editor .resume-form-section input:not([type]),
+.resume-editor .resume-form-section input[type="text"],
+.resume-editor .resume-form-section input[type="email"],
+.resume-editor .resume-form-section input[type="tel"],
+.resume-editor .resume-form-section input[type="url"],
+.resume-editor .resume-form-section textarea {
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1.5px solid #aebbc9;
+  border-radius: 10px;
+  background: #f9fafb;
+  color: #202d43;
+  box-shadow: inset 0 1px 2px #16233b08;
+}
+.resume-editor .resume-form-section input:not([type]):hover,
+.resume-editor .resume-form-section input[type="text"]:hover,
+.resume-editor .resume-form-section input[type="email"]:hover,
+.resume-editor .resume-form-section input[type="tel"]:hover,
+.resume-editor .resume-form-section input[type="url"]:hover,
+.resume-editor .resume-form-section textarea:hover {
+  border-color: #8798aa;
+}
+.resume-editor .resume-form-section input:not([type]):focus,
+.resume-editor .resume-form-section input[type="text"]:focus,
+.resume-editor .resume-form-section input[type="email"]:focus,
+.resume-editor .resume-form-section input[type="tel"]:focus,
+.resume-editor .resume-form-section input[type="url"]:focus,
+.resume-editor .resume-form-section textarea:focus {
+  border-color: #24848a;
+  background: #fff;
+  box-shadow: 0 0 0 4px #24848a1c;
+  outline: 0;
+}
+.resume-editor input.resume-primary-input {
+  border: 1.5px solid #aebbc9;
+  background: #f9fafb;
+}
+.resume-editor input.resume-primary-input:hover {
+  border-color: #8798aa;
+}
+.resume-editor input.resume-primary-input:focus {
+  border-color: #24848a;
+  background: #fff;
+  box-shadow: 0 0 0 4px #24848a1c;
+}
+.resume-workspace {
+  grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
+  gap: 24px;
+}
+.resume-editor fieldset.resume-form-section {
+  padding: 24px 21px 23px;
+}
+.resume-editor fieldset.resume-form-section legend {
+  margin-bottom: 16px;
+}
+.resume-editor fieldset.resume-form-section legend::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 14px;
+  margin-right: 9px;
+  border-radius: 99px;
+  background: var(--accent);
+  vertical-align: -2px;
+}
+.resume-editor .resume-form-section label {
+  margin-top: 15px;
+  color: #4d5b70;
+  font-size: 11.5px;
+}
+.resume-editor .resume-card {
+  margin: 15px 0;
+  border-color: #d4dde6;
+  background: #f8fafb;
+  box-shadow: 0 2px 8px #16233b08;
+}
+.resume-editor .resume-add-btn {
+  margin-top: 13px;
+  border-color: #aebfca;
+  background: #f8faf9;
+}
+.resume-editor .resume-identity {
+  border-color: #d8ddd9;
+  background: linear-gradient(145deg, #f6f8f6, #fff);
+}
+@media (max-width: 980px) {
+  .resume-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+.resume-editor .resume-form-section label {
+  display: grid;
+  gap: 8px;
+}
+.resume-editor .resume-form-section input:not([type]),
+.resume-editor .resume-form-section input[type="text"],
+.resume-editor .resume-form-section input[type="email"],
+.resume-editor .resume-form-section input[type="tel"],
+.resume-editor .resume-form-section input[type="url"] {
+  display: block;
+  width: 100%;
+  height: 44px;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+.resume-editor .resume-form-section textarea {
+  display: block;
+  width: 100%;
+  min-height: 100px;
+  box-sizing: border-box;
+}
+.resume-editor input.resume-primary-input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+.resume-editor > .resume-form-section {
+  padding: 21px 21px 22px;
+  border-bottom: 1px solid var(--resume-line);
+}
+.resume-editor .resume-form-legend {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 10px;
+  padding: 0;
+  color: #1f2b42;
+  font: 800 15px/1.35 "Trebuchet MS", sans-serif;
+  letter-spacing: -0.015em;
+}
+.resume-editor .resume-form-legend::before {
+  content: "";
+  display: inline-block;
+  flex: 0 0 5px;
+  width: 5px;
+  height: 14px;
+  border-radius: 99px;
+  background: var(--accent);
+}
+.resume-editor > .resume-form-section > .resume-form-legend + label {
+  margin-top: 0;
+}
+.resume-editor > .resume-form-section > .resume-form-legend + .resume-card {
+  margin-top: 0;
+}
+.resume-editor > .resume-form-section > .resume-form-legend + .resume-photo-row {
+  margin-top: 0;
+}
+.resume-editor .resume-form-section .resume-identity + label {
+  margin-top: 16px;
+}
+/* Legacy fieldset rules retained for embedded browser form groups. */
+.resume-editor fieldset.resume-form-section > legend {
+  display: block;
+  width: 100%;
+  margin: 0 0 8px;
+  padding: 0;
+  line-height: 1.35;
+}
+.resume-editor fieldset.resume-form-section > legend + label {
+  margin-top: 0;
+}
+.resume-editor fieldset.resume-form-section > legend + .resume-card {
+  margin-top: 0;
+}
+.resume-editor fieldset.resume-form-section > legend + .resume-photo-row {
+  margin-top: 0;
+}
