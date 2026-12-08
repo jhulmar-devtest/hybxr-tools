@@ -220,6 +220,12 @@ a {
   border-color: #d3e1df;
   background: #fff;
 }
+.tool-card-converter {
+  --tool-accent: #3f5f9a;
+  --tool-tile: #e8edf6;
+  border-color: #d5dce9;
+  background: #fff;
+}
 .tool-card[href]:hover {
   transform: translateY(-3px);
   border-color: var(--tool-accent);

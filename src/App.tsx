@@ -3,6 +3,7 @@ import { Link, NavLink, Route, Routes } from "react-router";
 
 const ResumeBuilder = lazy(() => import("./features/resume/ResumeBuilder"));
 const CaptionTool = lazy(() => import("./features/captions/CaptionTool"));
+const ConverterTool = lazy(() => import("./features/converter/ConverterTool"));
 
 const tools = [
   {
@@ -19,6 +20,14 @@ const tools = [
     path: "/tools/auto-caption",
     label: "Video",
     kind: "captions",
+  },
+  {
+    name: "Converter",
+    description:
+      "Convert MP4 to MP3, PDF to JPG, images to PDF and more. Files never leave your browser.",
+    path: "/tools/converter",
+    label: "Files",
+    kind: "converter",
   },
 ];
 
@@ -58,6 +67,10 @@ function Home() {
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M7 3.75h7l4 4v12.5H7a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z" />
                       <path strokeLinecap="round" strokeLinejoin="round" d="M14 3.75v4h4M8.5 12h7M8.5 15.5h7M8.5 9h2" />
+                    </svg>
+                  ) : tool.kind === "converter" ? (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M4 8h13m0 0-3-3m3 3-3 3M20 16H7m0 0 3-3m-3 3 3 3" />
                     </svg>
                   ) : (
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
@@ -133,6 +146,8 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/tools/resume-builder" element={<ResumeBuilder />} />
           <Route path="/tools/auto-caption" element={<CaptionTool />} />
+          <Route path="/tools/converter" element={<ConverterTool />} />
+          <Route path="/tools/converter/:pair" element={<ConverterTool />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
