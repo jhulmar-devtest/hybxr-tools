@@ -4,11 +4,19 @@ export function mountCaptionTool(root) {
     vid = $("vid"),
     pc = $("pc"),
     pg = pc.getContext("2d");
-  "english tagalog spanish french german japanese korean chinese portuguese indonesian hindi arabic russian italian"
-    .split(" ")
-    .forEach((l) =>
-      $("lang").add(new Option(l[0].toUpperCase() + l.slice(1), l)),
-    );
+  const languages = [
+    ...new Set(
+      "english tagalog spanish french german japanese korean chinese portuguese indonesian hindi arabic russian italian".split(
+        " ",
+      ),
+    ),
+  ];
+  $("lang").replaceChildren(
+    new Option("Auto-detect", ""),
+    ...languages.map((language) =>
+      new Option(language[0].toUpperCase() + language.slice(1), language),
+    ),
+  );
   const S0 = {
     font: "Arial",
     size: 5.5,
@@ -47,6 +55,7 @@ export function mountCaptionTool(root) {
       localStorage.setItem("capS", JSON.stringify(S));
     } catch {}
   };
+  $("font").replaceChildren();
   [
     "Arial",
     "Verdana",
@@ -57,7 +66,9 @@ export function mountCaptionTool(root) {
     "Comic Sans MS",
     "Segoe UI",
   ].forEach((f) => $("font").add(new Option(f, f)));
-  Object.keys(P).forEach((k) => $("pre").add(new Option(k, k)));
+  $("pre").replaceChildren(
+    ...Object.keys(P).map((key) => new Option(key, key)),
+  );
   const ctl = [...root.querySelectorAll("[data-k]")];
   const sync = () =>
     ctl.forEach((e) => {
@@ -210,6 +221,26 @@ export function mountCaptionTool(root) {
     );
     ["burn", "srt", "vtt"].forEach((i) => ($(i).disabled = !cues.length));
   }
+  function onWM({ data }) {
+    if (!data) return;
+    if (data.t === "load") {
+      bar(null);
+      st("Loading the transcription model…");
+    } else if (data.t === "dl") {
+      const progress = Number(data.p);
+      if (Number.isFinite(progress)) {
+        bar(Math.max(0, Math.min(1, progress / 100)));
+        st(`Downloading the model… ${Math.round(progress)}%`);
+      }
+    } else if (data.t === "run") {
+      bar(null);
+      st(`Transcribing on ${data.dev === "gpu" ? "GPU" : "CPU"}…`);
+    } else if (data.t === "done") {
+      finish(data.chunks);
+    } else if (data.t === "err") {
+      idle(`Transcription failed: ${data.m || "unknown worker error"}`);
+    }
+  }
   let lastJob;
   $("go").onclick = async () => {
     if (busy) {
@@ -244,8 +275,12 @@ export function mountCaptionTool(root) {
             worker = null;
             idle("The transcription worker stopped unexpectedly. Try again.");
           };
-        } catch {
-          idle("This browser could not start a transcription worker.");
+      } catch (error) {
+          worker?.terminate();
+          worker = null;
+          console.error("Auto Caption could not create its transcription worker.", error);
+          const reason = error instanceof Error ? error.message : String(error);
+          idle(`Could not start the transcription worker: ${reason}`);
           return;
         }
       }
@@ -311,15 +346,15 @@ export function mountCaptionTool(root) {
     hi = -1;
     if (!cues.length) {
       box.innerHTML =
-        '<div class="rounded-2xl border border-dashed border-slate-200 bg-slate-50 px-5 py-10 text-center text-sm font-medium text-slate-500 dark:border-slate-700 dark:bg-slate-950/50 dark:text-slate-400">No captions to show. Generate captions to get started.</div>';
+        '<div class="rounded-2xl border border-dashed border-slate-200 bg-slate-50 px-5 py-10 text-center text-sm font-medium text-slate-500   ">No captions to show. Generate captions to get started.</div>';
       return;
     }
     cues.forEach((c, i) => {
       const r = document.createElement("div");
       r.className =
-        "cue rounded-2xl border border-slate-200 bg-white p-3 transition dark:border-slate-800 dark:bg-slate-900";
+        "cue rounded-2xl border border-slate-200 bg-white p-3 transition  ";
       r.innerHTML =
-        '<input class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm leading-5 text-slate-800 outline-none transition focus:border-indigo-400 focus:bg-white focus:ring-4 focus:ring-indigo-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-900" type="text" aria-label="Caption text"><div class="cr mt-2 grid grid-cols-2 gap-2 sm:grid-cols-[76px_76px_repeat(3,minmax(0,1fr))]"><input class="min-w-0 rounded-lg border border-slate-200 bg-white px-2 py-2 text-xs text-slate-600 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300" type="number" step=".05" aria-label="Start time"><input class="min-w-0 rounded-lg border border-slate-200 bg-white px-2 py-2 text-xs text-slate-600 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300" type="number" step=".05" aria-label="End time"><button class="rounded-lg border border-slate-200 px-2 py-2 text-xs font-semibold text-slate-600 transition hover:bg-indigo-50 hover:text-indigo-700 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800" data-a="s">Split</button><button class="rounded-lg border border-slate-200 px-2 py-2 text-xs font-semibold text-slate-600 transition hover:bg-indigo-50 hover:text-indigo-700 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800" data-a="m">Merge next</button><button class="rounded-lg border border-rose-200 px-2 py-2 text-xs font-semibold text-rose-600 transition hover:bg-rose-50 dark:border-rose-900 dark:text-rose-300 dark:hover:bg-rose-950" data-a="d">Delete</button></div>';
+        '<input class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm leading-5 text-slate-800 outline-none transition focus:border-teal-400 focus:bg-white focus:ring-4 focus:ring-teal-100    " type="text" aria-label="Caption text"><div class="cr mt-2 grid grid-cols-2 gap-2 sm:grid-cols-[76px_76px_repeat(3,minmax(0,1fr))]"><input class="min-w-0 rounded-lg border border-slate-200 bg-white px-2 py-2 text-xs text-slate-600 outline-none focus:border-teal-400 focus:ring-2 focus:ring-teal-100   " type="number" step=".05" aria-label="Start time"><input class="min-w-0 rounded-lg border border-slate-200 bg-white px-2 py-2 text-xs text-slate-600 outline-none focus:border-teal-400 focus:ring-2 focus:ring-teal-100   " type="number" step=".05" aria-label="End time"><button class="rounded-lg border border-slate-200 px-2 py-2 text-xs font-semibold text-slate-600 transition hover:bg-teal-50 hover:text-teal-700   " data-a="s">Split</button><button class="rounded-lg border border-slate-200 px-2 py-2 text-xs font-semibold text-slate-600 transition hover:bg-teal-50 hover:text-teal-700   " data-a="m">Merge next</button><button class="rounded-lg border border-rose-200 px-2 py-2 text-xs font-semibold text-rose-600 transition hover:bg-rose-50   " data-a="d">Delete</button></div>';
       const [t, s, e] = r.querySelectorAll("input");
       t.value = c.t;
       s.value = c.s.toFixed(2);

@@ -10,6 +10,7 @@ const tools = [
     description: "Create a polished resume and save it as a PDF.",
     path: "/tools/resume-builder",
     label: "Career",
+    kind: "resume",
   },
   {
     name: "Auto Caption",
@@ -17,6 +18,7 @@ const tools = [
       "Transcribe a video, edit captions, and export them or burn them in.",
     path: "/tools/auto-caption",
     label: "Video",
+    kind: "captions",
   },
 ];
 
@@ -45,8 +47,26 @@ function Home() {
         </div>
         <div className="tool-grid">
           {tools.map((tool, index) => (
-            <Link className="tool-card" to={tool.path} key={tool.path}>
-              <span className="tool-card-number">0{index + 1}</span>
+            <Link
+              className={`tool-card tool-card-${tool.kind}`}
+              to={tool.path}
+              key={tool.path}
+            >
+              <span className="tool-card-head">
+                <span className="tool-icon" aria-hidden="true">
+                  {tool.kind === "resume" ? (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M7 3.75h7l4 4v12.5H7a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z" />
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M14 3.75v4h4M8.5 12h7M8.5 15.5h7M8.5 9h2" />
+                    </svg>
+                  ) : (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M4 13v-2m4 6V7m4 12V5m4 12V7m4 6v-2" />
+                    </svg>
+                  )}
+                </span>
+                <span className="tool-card-number">0{index + 1}</span>
+              </span>
               <span className="tool-tag">{tool.label}</span>
               <h3>{tool.name}</h3>
               <p>{tool.description}</p>
@@ -59,7 +79,10 @@ function Home() {
             className="tool-card coming-card"
             aria-label="More tools coming soon"
           >
-            <span className="tool-card-number">+</span>
+            <span className="tool-card-head">
+              <span className="tool-icon" aria-hidden="true">＋</span>
+              <span className="tool-card-number">+</span>
+            </span>
             <span className="tool-tag">In the works</span>
             <h3>More useful things</h3>
             <p>This collection will grow as new ideas come along.</p>
