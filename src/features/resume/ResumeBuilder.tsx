@@ -176,8 +176,17 @@ export default function ResumeBuilder() {
       .map((part) => part[0])
       .join("")
       .toUpperCase() || "?";
+  const essentials = [
+    data.name.trim(),
+    data.headline.trim(),
+    data.profile.trim(),
+    data.email.trim(),
+  ];
+  const completion = Math.round(
+    (essentials.filter(Boolean).length / essentials.length) * 100,
+  );
   const group = (title: string, children: ReactNode) => (
-    <fieldset>
+    <fieldset className="resume-form-section">
       <legend>{title}</legend>
       {children}
     </fieldset>
@@ -242,6 +251,26 @@ export default function ResumeBuilder() {
       </div>
       <div className="resume-workspace">
         <aside className="resume-editor">
+          <div className="resume-progress">
+            <div className="resume-progress-heading">
+              <div>
+                <span>Resume essentials</span>
+                <small>Name, headline, profile, and email</small>
+              </div>
+              <strong>{completion}%</strong>
+            </div>
+            <div
+              className="resume-progress-track"
+              role="progressbar"
+              aria-label="Resume essentials completed"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={completion}
+            >
+              <span style={{ width: `${completion}%` }} />
+            </div>
+            <p>Start with these basics, then add the details that fit your experience.</p>
+          </div>
           {group(
             "Look",
             <div
@@ -326,9 +355,10 @@ export default function ResumeBuilder() {
                 </div>
               </div>
               <label>
-                Profile
+                Profile summary
                 <textarea
                   rows={5}
+                  placeholder="A few sentences about your experience, strengths, and the kind of work you do."
                   value={data.profile}
                   onChange={(e) => update("profile", e.target.value)}
                 />
@@ -342,6 +372,8 @@ export default function ResumeBuilder() {
                 Phone
                 <input
                   type="tel"
+                  autoComplete="tel"
+                  placeholder="e.g. +63 917 123 4567"
                   value={data.phone}
                   onChange={(e) => update("phone", e.target.value)}
                 />
@@ -350,6 +382,8 @@ export default function ResumeBuilder() {
                 Email
                 <input
                   type="email"
+                  autoComplete="email"
+                  placeholder="e.g. alex@example.com"
                   value={data.email}
                   onChange={(e) => update("email", e.target.value)}
                 />
@@ -357,6 +391,7 @@ export default function ResumeBuilder() {
               <label>
                 Location
                 <input
+                  placeholder="e.g. Manila, Philippines"
                   value={data.location}
                   onChange={(e) => update("location", e.target.value)}
                 />
@@ -370,6 +405,7 @@ export default function ResumeBuilder() {
                   <label>
                     Label
                     <input
+                      placeholder="e.g. Portfolio"
                       value={item.label}
                       onChange={(e) =>
                         updateItem("links", i, "label", e.target.value)
@@ -379,6 +415,8 @@ export default function ResumeBuilder() {
                   <label>
                     URL
                     <input
+                      type="url"
+                      placeholder="https://example.com"
                       value={item.url}
                       onChange={(e) =>
                         updateItem("links", i, "url", e.target.value)
@@ -387,8 +425,8 @@ export default function ResumeBuilder() {
                   </label>
                 </div>
               ))}
-              <button className="rbtn rsmall" onClick={() => add("links")}>
-                Add link
+              <button className="resume-add-btn" onClick={() => add("links")}>
+                <span aria-hidden="true">＋</span> Add another link
               </button>
             </>,
           )}
@@ -404,6 +442,7 @@ export default function ResumeBuilder() {
                   <label>
                     Degree or course
                     <input
+                      placeholder="e.g. BS Information Technology"
                       value={item.degree}
                       onChange={(e) =>
                         updateItem("edu", i, "degree", e.target.value)
@@ -413,6 +452,7 @@ export default function ResumeBuilder() {
                   <label>
                     School
                     <input
+                      placeholder="e.g. Your university or college"
                       value={item.school}
                       onChange={(e) =>
                         updateItem("edu", i, "school", e.target.value)
@@ -422,6 +462,7 @@ export default function ResumeBuilder() {
                   <label>
                     Dates
                     <input
+                      placeholder="e.g. 2022–2026"
                       value={item.date}
                       onChange={(e) =>
                         updateItem("edu", i, "date", e.target.value)
@@ -430,8 +471,8 @@ export default function ResumeBuilder() {
                   </label>
                 </div>
               ))}
-              <button className="rbtn rsmall" onClick={() => add("edu")}>
-                Add education
+              <button className="resume-add-btn" onClick={() => add("edu")}>
+                <span aria-hidden="true">＋</span> Add another education entry
               </button>
             </>,
           )}
@@ -447,6 +488,7 @@ export default function ResumeBuilder() {
                   <label>
                     Project name
                     <input
+                      placeholder="e.g. Inventory Tracker"
                       value={item.title}
                       onChange={(e) =>
                         updateItem("proj", i, "title", e.target.value)
@@ -456,6 +498,7 @@ export default function ResumeBuilder() {
                   <label>
                     What it is
                     <input
+                      placeholder="e.g. Stock tracking app for a small shop"
                       value={item.sub}
                       onChange={(e) =>
                         updateItem("proj", i, "sub", e.target.value)
@@ -465,6 +508,7 @@ export default function ResumeBuilder() {
                   <label>
                     Your role
                     <input
+                      placeholder="e.g. Frontend developer"
                       value={item.role}
                       onChange={(e) =>
                         updateItem("proj", i, "role", e.target.value)
@@ -475,6 +519,7 @@ export default function ResumeBuilder() {
                     What you did (one per line)
                     <textarea
                       rows={4}
+                      placeholder={"Built low-stock alerts and a daily sales report.\nDesigned and tested the inventory workflow."}
                       value={item.bullets}
                       onChange={(e) =>
                         updateItem("proj", i, "bullets", e.target.value)
@@ -483,8 +528,8 @@ export default function ResumeBuilder() {
                   </label>
                 </div>
               ))}
-              <button className="rbtn rsmall" onClick={() => add("proj")}>
-                Add project
+              <button className="resume-add-btn" onClick={() => add("proj")}>
+                <span aria-hidden="true">＋</span> Add another project
               </button>
             </>,
           )}
@@ -500,6 +545,7 @@ export default function ResumeBuilder() {
                   <label>
                     Group name
                     <input
+                      placeholder="e.g. Web development"
                       value={item.group}
                       onChange={(e) =>
                         updateItem("skills", i, "group", e.target.value)
@@ -509,6 +555,7 @@ export default function ResumeBuilder() {
                   <label>
                     Skills, separated by commas
                     <input
+                      placeholder="e.g. HTML, CSS, JavaScript"
                       value={item.items}
                       onChange={(e) =>
                         updateItem("skills", i, "items", e.target.value)
@@ -517,8 +564,8 @@ export default function ResumeBuilder() {
                   </label>
                 </div>
               ))}
-              <button className="rbtn rsmall" onClick={() => add("skills")}>
-                Add skill group
+              <button className="resume-add-btn" onClick={() => add("skills")}>
+                <span aria-hidden="true">＋</span> Add another skill group
               </button>
             </>,
           )}
@@ -528,6 +575,7 @@ export default function ResumeBuilder() {
               Separate with commas
               <textarea
                 rows={2}
+                placeholder="e.g. Communication, problem-solving, collaboration"
                 value={data.soft}
                 onChange={(e) => update("soft", e.target.value)}
               />
@@ -701,7 +749,13 @@ function CardTop({ title, remove }: { title: string; remove: () => void }) {
   return (
     <div className="resume-card-top">
       <b>{title}</b>
-      <button className="rbtn rsmall rghost" onClick={remove} type="button">
+      <button
+        className="rbtn rsmall rghost"
+        onClick={remove}
+        type="button"
+        aria-label={`Remove ${title}`}
+        title={`Remove ${title}`}
+      >
         Remove
       </button>
     </div>
