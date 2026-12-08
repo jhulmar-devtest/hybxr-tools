@@ -20,7 +20,7 @@ npm run build
 npm run preview
 ```
 
-The build is written to `dist`. To serve it through Laragon/Apache, point the site's document root at `dist`; the included `public/.htaccess` provides the route fallback used by the tool URLs. If hosting the app below a URL subfolder, set the matching `base` in `vite.config.ts` and adjust the rewrite base.
+The build is written to `dist`. To serve it through Laragon/Apache, point the site's document root at `dist`; the included `public/.htaccess` provides the route fallback used by the tool URLs. The GitHub Pages workflow copies the app shell to `404.html` so direct visits to tool routes can load the React app. If hosting the app below a URL subfolder, set the matching Vite `base` and React Router `basename`.
 
 ## Add a tool
 
