@@ -1,4 +1,10 @@
-import { useRef, useState, type CSSProperties, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import { Link } from "react-router";
 import "./resume.css";
 
@@ -104,7 +110,36 @@ const href = (value: string) => {
 
 export default function ResumeBuilder() {
   const [data, setData] = useState<Resume>(readSaved);
+  const [isMobile, setIsMobile] = useState(false);
+  const [editorOpen, setEditorOpen] = useState(false);
   const photoRef = useRef<HTMLInputElement>(null);
+  const editButtonRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 640px)");
+    const syncMobile = () => {
+      setIsMobile(media.matches);
+      if (!media.matches) setEditorOpen(false);
+    };
+    syncMobile();
+    media.addEventListener("change", syncMobile);
+    return () => media.removeEventListener("change", syncMobile);
+  }, []);
+  useEffect(() => {
+    if (!isMobile || !editorOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setEditorOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", closeOnEscape);
+      editButtonRef.current?.focus();
+    };
+  }, [isMobile, editorOpen]);
   const update = (key: keyof Resume, value: Resume[keyof Resume]) =>
     setData((old) => {
       const next = { ...old, [key]: value };
@@ -215,42 +250,61 @@ export default function ResumeBuilder() {
             in this browser.
           </p>
         </div>
-        <div className="resume-actions">
-          <button className="rbtn rprimary" onClick={() => window.print()}>
-            Save as PDF
-          </button>
-          <button
-            className="rbtn"
-            onClick={() => {
-              if (confirm("Replace your current resume with the sample?")) {
-                setData(fresh(sample));
-                localStorage.setItem(
-                  "resume-builder-v1",
-                  JSON.stringify(sample),
-                );
-              }
-            }}
-          >
-            Load sample
-          </button>
-          <button
-            className="rbtn rghost"
-            onClick={() => {
-              if (confirm("Clear everything and start from a blank resume?")) {
-                setData(fresh(blank));
-                localStorage.setItem(
-                  "resume-builder-v1",
-                  JSON.stringify(blank),
-                );
-              }
-            }}
-          >
-            Clear all
-          </button>
-        </div>
       </div>
       <div className="resume-workspace">
-        <aside className="resume-editor">
+        <div className={`resume-editor-modal${editorOpen ? " is-open" : ""}`}>
+          <button
+            className="resume-editor-backdrop"
+            type="button"
+            aria-label="Close resume editor"
+            tabIndex={-1}
+            onClick={() => setEditorOpen(false)}
+          />
+        <aside
+          id="resume-editor"
+          className="resume-editor"
+          role={isMobile ? "dialog" : undefined}
+          aria-modal={isMobile ? true : undefined}
+          aria-labelledby={isMobile ? "resume-editor-title" : undefined}
+          aria-hidden={isMobile ? !editorOpen : undefined}
+          onKeyDown={(event) => {
+            if (!isMobile || !editorOpen || event.key !== "Tab") return;
+            const focusable = event.currentTarget.querySelectorAll<HTMLElement>(
+              'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])',
+            );
+            if (!focusable.length) {
+              event.preventDefault();
+              return;
+            }
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+              event.preventDefault();
+              last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+              event.preventDefault();
+              first.focus();
+            }
+          }}
+        >
+          <div className="resume-mobile-editor-heading">
+            <div>
+              <span>Resume editor</span>
+              <strong id="resume-editor-title">Edit your details</strong>
+            </div>
+            <button
+              ref={closeButtonRef}
+              className="resume-icon-btn"
+              type="button"
+              aria-label="Close resume editor"
+              title="Close editor"
+              onClick={() => setEditorOpen(false)}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 6 12 12M18 6 6 18" />
+              </svg>
+            </button>
+          </div>
           <div className="resume-progress">
             <div className="resume-progress-heading">
               <div>
@@ -582,7 +636,56 @@ export default function ResumeBuilder() {
             </label>,
           )}
         </aside>
-        <div className="resume-stage">
+        </div>
+        <div className="resume-preview-column">
+          <div className="resume-actions">
+            <button
+              ref={editButtonRef}
+              className="rbtn resume-action-edit resume-edit-action"
+              type="button"
+              aria-controls="resume-editor"
+              aria-expanded={editorOpen}
+              title="Edit details"
+              onClick={() => setEditorOpen(true)}
+            >
+              Edit details
+            </button>
+            <button
+              className="rbtn rprimary resume-action-save"
+              onClick={() => window.print()}
+            >
+              Save as PDF
+            </button>
+            <button
+              className="rbtn resume-action-load"
+              onClick={() => {
+                if (confirm("Replace your current resume with the sample?")) {
+                  setData(fresh(sample));
+                  localStorage.setItem(
+                    "resume-builder-v1",
+                    JSON.stringify(sample),
+                  );
+                }
+              }}
+            >
+              Load sample
+            </button>
+            <button
+              className="rbtn rghost resume-action-clear"
+              onClick={() => {
+                if (confirm("Clear everything and start from a blank resume?")) {
+                  setData(fresh(blank));
+                  localStorage.setItem(
+                    "resume-builder-v1",
+                    JSON.stringify(blank),
+                  );
+                }
+              }}
+            >
+              Clear all
+            </button>
+          </div>
+          <div id="resume-preview" className="resume-stage">
           <article className="resume-sheet">
             <aside>
               {data.photo ? (
@@ -739,6 +842,7 @@ export default function ResumeBuilder() {
               )}
             </main>
           </article>
+          </div>
         </div>
       </div>
     </div>
