@@ -17,24 +17,36 @@ self.onmessage = async ({ data }) => {
       };
       if (data.gpu) {
         try {
-          recognizer = await pipeline("automatic-speech-recognition", data.model, {
-            device: "webgpu",
-            dtype: "fp32",
-            progress_callback,
-          });
+          recognizer = await pipeline(
+            "automatic-speech-recognition",
+            data.model,
+            {
+              device: "webgpu",
+              dtype: "fp32",
+              progress_callback,
+            },
+          );
           device = "gpu";
         } catch {
-          recognizer = await pipeline("automatic-speech-recognition", data.model, {
-            dtype: "q8",
-            progress_callback,
-          });
+          recognizer = await pipeline(
+            "automatic-speech-recognition",
+            data.model,
+            {
+              dtype: "q8",
+              progress_callback,
+            },
+          );
           device = "cpu";
         }
       } else {
-        recognizer = await pipeline("automatic-speech-recognition", data.model, {
-          dtype: "q8",
-          progress_callback,
-        });
+        recognizer = await pipeline(
+          "automatic-speech-recognition",
+          data.model,
+          {
+            dtype: "q8",
+            progress_callback,
+          },
+        );
         device = "cpu";
       }
       currentKey = key;
