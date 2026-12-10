@@ -112,6 +112,7 @@ export default function ResumeBuilder() {
   const [data, setData] = useState<Resume>(readSaved);
   const [isMobile, setIsMobile] = useState(false);
   const [editorOpen, setEditorOpen] = useState(false);
+  const [saving, setSaving] = useState(false);
   const photoRef = useRef<HTMLInputElement>(null);
   const editButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -199,6 +200,34 @@ export default function ResumeBuilder() {
     };
     image.onerror = () => URL.revokeObjectURL(source);
     image.src = source;
+  };
+  // Builds a real PDF in the browser (selectable text, working links) and
+  // downloads it directly, with no print dialog. If that ever fails, fall back
+  // to the browser's print dialog so the user can still save.
+  const downloadPdf = async () => {
+    if (saving) return;
+    setSaving(true);
+    try {
+      const { buildResumePdf } = await import("./resumePdf");
+      const blob = await buildResumePdf(data, themes[data.theme] ?? themes[0]);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const who = data.name
+        .trim()
+        .replace(/[\\/:*?"<>|]+/g, "")
+        .replace(/\s+/g, "-");
+      a.href = url;
+      a.download = `${who || "My"}-Resume.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10_000);
+    } catch (error) {
+      console.error("PDF generation failed, falling back to print", error);
+      window.print();
+    } finally {
+      setSaving(false);
+    }
   };
   const first = data.name.trim().split(/\s+/).slice(0, -1).join(" "),
     last = data.name.trim().split(/\s+/).slice(-1)[0] || "";
@@ -664,9 +693,11 @@ export default function ResumeBuilder() {
             </button>
             <button
               className="rbtn rprimary resume-action-save"
-              onClick={() => window.print()}
+              onClick={downloadPdf}
+              disabled={saving}
+              aria-busy={saving}
             >
-              Save as PDF
+              {saving ? "Preparing PDF…" : "Download PDF"}
             </button>
             <button
               className="rbtn resume-action-load"
