@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
 import { Link, NavLink, Route, Routes } from "react-router";
+import ThemeToggle from "./ThemeToggle";
 
 const ResumeBuilder = lazy(() => import("./features/resume/ResumeBuilder"));
 const CaptionTool = lazy(() => import("./features/captions/CaptionTool"));
@@ -185,6 +186,7 @@ export default function App() {
           </span>
         </Link>
         <nav aria-label="Main navigation">
+          <ThemeToggle />
           <NavLink to="/" end>
             All tools
           </NavLink>

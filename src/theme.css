@@ -1,0 +1,471 @@
+/*
+  Theme support: System (default) / Light / Dark.
+  - theme.ts sets <html data-theme="light|dark"> (System resolves to one of them).
+  - Light mode is the original design and is not changed by this file.
+  - Everything dark lives below, scoped to screens only so printing stays light.
+  - The resume sheet itself always stays white, like paper.
+*/
+
+/* ---------- Theme switcher (header) ---------- */
+.theme-toggle {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--paper);
+}
+.theme-toggle button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.theme-toggle button:hover {
+  color: var(--ink);
+}
+.theme-toggle button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.theme-toggle svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* ---------- Avoid a white flash before the theme script runs ---------- */
+@media screen and (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    background: #0e131b;
+    color-scheme: dark;
+  }
+}
+
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    background: #0e131b;
+    color: #e8edf5;
+
+    /* hand-written CSS variables used across styles.css */
+    --ink: #e8edf5;
+    --muted: #9aa7b9;
+    --line: #2a3446;
+    --canvas: #0e131b;
+    --paper: #161d29;
+    --teal: #4cc3ca;
+    --teal-text: #4cc3ca;
+
+    /* Tailwind: the neutral scale is inverted, so every existing
+       text-slate-*, bg-slate-* and border-slate-* class adapts by itself. */
+    --color-slate-50: #1a2230;
+    --color-slate-100: #202a3a;
+    --color-slate-200: #2a3547;
+    --color-slate-300: #3a475c;
+    --color-slate-400: #7686a0;
+    --color-slate-500: #94a3b8;
+    --color-slate-600: #a8b4c6;
+    --color-slate-700: #c1cada;
+    --color-slate-800: #d9e0eb;
+    --color-slate-900: #eef2f7;
+    /* teal tints (backgrounds/rings). teal-400..700 keep the brand colour. */
+    --color-teal-50: #10302f;
+    --color-teal-100: #154240;
+    --color-teal-200: #1c5754;
+    --color-amber-50: #2a2312;
+    --color-amber-800: #f0c36a;
+    --color-amber-900: #f6d38d;
+    --color-red-600: #f87171;
+  }
+
+  /* ----- Tailwind utilities that can't be handled by variables alone ----- */
+  :root[data-theme="dark"] .bg-white {
+    background-color: var(--paper);
+  }
+  :root[data-theme="dark"] .bg-\[\#f1f2f5\] {
+    background-color: var(--canvas);
+  }
+  :root[data-theme="dark"] .bg-\[\#e8f1f1\] {
+    background-color: #14302f;
+  }
+  /* dark buttons: stay dark (and keep their white text) instead of inverting */
+  :root[data-theme="dark"] .bg-slate-900 {
+    background-color: #2a3547;
+  }
+  :root[data-theme="dark"] .hover\:bg-slate-700:hover {
+    background-color: #36445a;
+  }
+  /* teal used as text needs to be lighter to read on dark */
+  :root[data-theme="dark"] .text-teal-600,
+  :root[data-theme="dark"] .text-teal-700,
+  :root[data-theme="dark"] .hover\:text-teal-600:hover,
+  :root[data-theme="dark"] .hover\:text-teal-700:hover {
+    color: var(--teal-text);
+  }
+
+  /* ----- Site shell & home page (styles.css) ----- */
+  :root[data-theme="dark"] .site-header,
+  :root[data-theme="dark"] .tool-count {
+    background: var(--paper);
+  }
+  :root[data-theme="dark"] .brand-mark {
+    background: #223048;
+  }
+  :root[data-theme="dark"] .site-header nav a:last-child {
+    color: #e0a850;
+  }
+  :root[data-theme="dark"] .eyebrow {
+    color: #d9a24a;
+  }
+  :root[data-theme="dark"] .hero {
+    background: #14262a;
+    box-shadow: 0 12px 34px #00000040;
+  }
+  :root[data-theme="dark"] .hero::after {
+    border-color: #ffffff14;
+    box-shadow:
+      0 0 0 22px #ffffff0a,
+      0 0 0 46px #ffffff06;
+  }
+  :root[data-theme="dark"] .tool-card {
+    background: var(--paper);
+    box-shadow: 0 3px 12px #00000030;
+  }
+  :root[data-theme="dark"] .tool-card[href]:hover {
+    box-shadow: 0 14px 34px #00000066;
+  }
+  :root[data-theme="dark"] .tool-card-resume {
+    --tool-accent: #e0a850;
+    --tool-tile: #2c2515;
+  }
+  :root[data-theme="dark"] .tool-card-captions {
+    --tool-accent: #4cc3ca;
+    --tool-tile: #12302f;
+  }
+  :root[data-theme="dark"] .tool-card-converter {
+    --tool-accent: #8fb0ee;
+    --tool-tile: #1b2640;
+  }
+  :root[data-theme="dark"] .tool-card-transcript {
+    --tool-accent: #e69378;
+    --tool-tile: #35211b;
+  }
+  :root[data-theme="dark"] .tool-card-resume,
+  :root[data-theme="dark"] .tool-card-captions,
+  :root[data-theme="dark"] .tool-card-converter,
+  :root[data-theme="dark"] .tool-card-transcript {
+    background: var(--paper);
+    border-color: color-mix(in srgb, var(--tool-accent) 24%, var(--paper));
+  }
+  :root[data-theme="dark"] .tool-icon {
+    border-color: #ffffff12;
+    box-shadow: none;
+  }
+  :root[data-theme="dark"] .tool-tag {
+    border-color: color-mix(in srgb, var(--tool-accent) 32%, var(--paper));
+    background: color-mix(in srgb, var(--tool-tile) 78%, var(--paper));
+  }
+  :root[data-theme="dark"] .coming-card {
+    --tool-accent: #7f8da1;
+    --tool-tile: #1b2331;
+    background: #121923;
+    border-color: #2a3446;
+    color: #7f8da1;
+  }
+  :root[data-theme="dark"] .coming-card h3 {
+    color: #aab6c7;
+  }
+  :root[data-theme="dark"] .coming-card .tool-open {
+    color: #7f8da1;
+  }
+  :root[data-theme="dark"] .site-footer {
+    color: #7f8da1;
+  }
+
+  /* ----- Auto Caption (caption.css) ----- */
+  :root[data-theme="dark"] .caption-tool select {
+    border-color: #34415a;
+    color: var(--ink);
+    color-scheme: dark;
+    background-color: var(--paper);
+    box-shadow: none;
+  }
+  :root[data-theme="dark"] .caption-tool select:hover {
+    border-color: #4a5b78;
+  }
+  :root[data-theme="dark"] .caption-tool select:focus-visible {
+    border-color: #3fb3ba;
+    box-shadow: 0 0 0 3px #1c5754;
+  }
+  :root[data-theme="dark"] .caption-tool select option {
+    color: var(--ink);
+    background: var(--paper);
+  }
+  :root[data-theme="dark"] .caption-tool #drop.on {
+    border-color: #3fb3ba;
+    background: #14302f;
+  }
+  :root[data-theme="dark"] .caption-tool .tab.on {
+    background: #2a3547;
+    color: var(--ink);
+    box-shadow: 0 1px 3px #00000066;
+  }
+  :root[data-theme="dark"] .caption-tool .cue.now {
+    border-color: #3fb3ba;
+    background: #143432;
+    box-shadow: 0 0 0 3px #1c5754;
+  }
+
+  /* ----- Resume Builder: editor UI only. The sheet stays white. ----- */
+  :root[data-theme="dark"] .resume-tool {
+    --resume-bg: #0e131b;
+    --resume-line: #2a3446;
+    background: var(--resume-bg);
+    color: #e8edf5;
+  }
+  /* paper never changes */
+  .resume-sheet {
+    color-scheme: light;
+    --resume-line: #dde1e8;
+  }
+  :root[data-theme="dark"] .resume-back {
+    color: #9aa7b9;
+  }
+  :root[data-theme="dark"] .resume-toolbar > div:nth-child(2) > p:last-child {
+    color: #94a3b8;
+  }
+  :root[data-theme="dark"] .resume-actions .resume-action-edit {
+    box-shadow: none;
+  }
+  :root[data-theme="dark"] .resume-actions .resume-action-save {
+    border-color: #e8edf5;
+    background: #e8edf5;
+    color: #0e131b;
+  }
+  :root[data-theme="dark"] .resume-actions .resume-action-save:hover {
+    border-color: #ffffff;
+    background: #ffffff;
+  }
+  :root[data-theme="dark"] .resume-actions .resume-action-load {
+    border-color: #34415a;
+    background: var(--paper);
+    color: #c1cada;
+  }
+  :root[data-theme="dark"] .resume-actions .resume-action-load:hover {
+    border-color: #4a5b78;
+    background: #1d2636;
+  }
+  :root[data-theme="dark"] .resume-actions .resume-action-clear {
+    border-color: #5b2a34;
+    background: #2a1519;
+    color: #f19aa6;
+  }
+  :root[data-theme="dark"] .resume-actions .resume-action-clear:hover {
+    border-color: #7a3643;
+    background: #351a20;
+    color: #ffb4bd;
+  }
+  :root[data-theme="dark"] .rbtn {
+    border-color: #3a475c;
+    background: var(--paper);
+    color: #e8edf5;
+  }
+  :root[data-theme="dark"] .rbtn:hover {
+    background: #202a3a;
+  }
+  :root[data-theme="dark"] .rbtn.rprimary {
+    border-color: #e8edf5;
+    background: #e8edf5;
+    color: #0e131b;
+  }
+  :root[data-theme="dark"] .rbtn.rprimary:hover {
+    background: #ffffff;
+  }
+  :root[data-theme="dark"] .rbtn.rghost {
+    color: #94a3b8;
+  }
+  :root[data-theme="dark"] .resume-editor {
+    background: var(--paper);
+  }
+  :root[data-theme="dark"] .resume-editor label,
+  :root[data-theme="dark"] .resume-editor .resume-form-section label {
+    color: #94a3b8;
+  }
+  :root[data-theme="dark"] .resume-editor fieldset.resume-form-section legend,
+  :root[data-theme="dark"] .resume-editor .resume-form-legend {
+    color: #e8edf5;
+  }
+  :root[data-theme="dark"]
+    .resume-editor
+    :is(
+      input:not([type]),
+      input[type="text"],
+      input[type="email"],
+      input[type="tel"],
+      input[type="url"],
+      textarea
+    ) {
+    border-color: #34415a;
+    background: #111823;
+    color: #e8edf5;
+    box-shadow: none;
+  }
+  :root[data-theme="dark"]
+    .resume-editor
+    :is(
+      input:not([type]),
+      input[type="text"],
+      input[type="email"],
+      input[type="tel"],
+      input[type="url"],
+      textarea
+    ):hover {
+    border-color: #4c5e7c;
+  }
+  :root[data-theme="dark"]
+    .resume-editor
+    :is(
+      input:not([type]),
+      input[type="text"],
+      input[type="email"],
+      input[type="tel"],
+      input[type="url"],
+      textarea
+    ):focus {
+    border-color: #3fb3ba;
+    background: #111823;
+    box-shadow: 0 0 0 3px #3fb3ba33;
+  }
+  :root[data-theme="dark"] .resume-editor input.resume-primary-input,
+  :root[data-theme="dark"] .resume-editor input.resume-primary-input:hover {
+    border-color: #34415a;
+    background: #111823;
+    color: #e8edf5;
+    box-shadow: none;
+  }
+  :root[data-theme="dark"] .resume-editor input.resume-primary-input:hover {
+    border-color: #4c5e7c;
+  }
+  :root[data-theme="dark"] .resume-editor input.resume-primary-input:focus {
+    border-color: #3fb3ba;
+    background: #111823;
+    box-shadow: 0 0 0 3px #3fb3ba33;
+  }
+  :root[data-theme="dark"] .resume-editor input::placeholder,
+  :root[data-theme="dark"] .resume-editor textarea::placeholder {
+    color: #6b7a91;
+  }
+  :root[data-theme="dark"] .resume-editor label.resume-identity-label {
+    color: #cfd8e5;
+  }
+  :root[data-theme="dark"] .resume-editor .resume-identity,
+  :root[data-theme="dark"] .resume-progress {
+    border-color: #2a3547;
+    background: #1a2230;
+  }
+  :root[data-theme="dark"] .resume-editor .resume-identity-note,
+  :root[data-theme="dark"] .resume-headline-meta,
+  :root[data-theme="dark"] .resume-progress > p,
+  :root[data-theme="dark"] .resume-progress-heading small {
+    color: #7f8da1;
+  }
+  :root[data-theme="dark"] .resume-progress-heading > div > span {
+    color: #cbd5e1;
+  }
+  :root[data-theme="dark"] .resume-progress-heading strong {
+    color: #4cc3ca;
+  }
+  :root[data-theme="dark"] .resume-progress-track {
+    background: #2a3547;
+  }
+  :root[data-theme="dark"] .resume-card,
+  :root[data-theme="dark"] .resume-editor .resume-card {
+    border-color: #2a3547;
+    background: #1a2230;
+    box-shadow: none;
+  }
+  :root[data-theme="dark"] .resume-card-top b {
+    color: #cfd8e5;
+  }
+  :root[data-theme="dark"] .resume-card-top .rghost {
+    color: #c48a95;
+  }
+  :root[data-theme="dark"] .resume-card-top .rghost:hover {
+    border-color: #5b2a34;
+    background: #2a1519;
+    color: #ff9aa8;
+  }
+  :root[data-theme="dark"] .resume-add-btn,
+  :root[data-theme="dark"] .resume-editor .resume-add-btn {
+    border-color: #3a475c;
+    background: var(--paper);
+    color: #b3bfd0;
+  }
+  :root[data-theme="dark"] .resume-add-btn > span {
+    color: #4cc3ca;
+  }
+  :root[data-theme="dark"] .resume-add-btn:hover {
+    border-color: #3fb3ba;
+    background: #12302f;
+    color: #7fe0e6;
+  }
+  :root[data-theme="dark"] .resume-add-btn:focus-visible,
+  :root[data-theme="dark"] .resume-icon-btn:focus-visible {
+    outline-color: #1c5754;
+  }
+  :root[data-theme="dark"] .resume-icon-btn {
+    border-color: #34415a;
+    background: var(--paper);
+    color: #aab6c7;
+    box-shadow: none;
+  }
+  :root[data-theme="dark"] .resume-icon-btn:hover {
+    border-color: #3fb3ba;
+    background: #12302f;
+    color: #4cc3ca;
+  }
+  :root[data-theme="dark"] .resume-editor .resume-photo-row {
+    border-color: #2a3547;
+    background: #1a2230;
+  }
+  :root[data-theme="dark"] .resume-photo-row input[type="file"] {
+    color: #94a3b8;
+  }
+  :root[data-theme="dark"]
+    .resume-photo-row
+    input[type="file"]::file-selector-button {
+    border-color: #34415a;
+    background: #202a3a;
+    color: #cbd5e1;
+  }
+  :root[data-theme="dark"] .resume-swatch {
+    border-color: var(--paper);
+  }
+  :root[data-theme="dark"] .resume-swatch[aria-pressed="true"] {
+    box-shadow: 0 0 0 3px #e8edf5;
+  }
+  :root[data-theme="dark"] .resume-editor-backdrop {
+    background: rgb(0 0 0 / 62%);
+  }
+  :root[data-theme="dark"] .resume-editor-modal .resume-editor {
+    box-shadow: 0 24px 70px #000000a0;
+  }
+  :root[data-theme="dark"] .resume-mobile-editor-heading {
+    background: var(--paper);
+  }
+  :root[data-theme="dark"] .resume-mobile-editor-heading span {
+    color: #94a3b8;
+  }
+  :root[data-theme="dark"] .resume-mobile-editor-heading strong {
+    color: #e8edf5;
+  }
+}

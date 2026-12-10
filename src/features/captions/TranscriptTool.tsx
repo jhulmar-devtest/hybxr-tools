@@ -211,7 +211,7 @@ export default function TranscriptTool() {
         >
           <span aria-hidden="true">←</span> All tools
         </Link>
-        <p className="eyebrow mb-1">Video · Tool 04</p>
+        <p className="eyebrow mb-1">Video · Tool 03</p>
         <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
           Video to Text
         </h1>

@@ -24,7 +24,7 @@ function Shell({
         >
           <span aria-hidden="true">←</span> All tools
         </Link>
-        <p className="eyebrow mb-1">Files · Tool 03</p>
+        <p className="eyebrow mb-1">Files · Tool 04</p>
         <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
           {title}
         </h1>
