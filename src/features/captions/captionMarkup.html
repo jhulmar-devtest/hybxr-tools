@@ -16,10 +16,10 @@
     tabindex="0"
     role="button"
     aria-label="Choose a video file"
-    class="group flex cursor-pointer flex-col items-center justify-center gap-4 rounded-xl border border-dashed border-slate-300 bg-white px-6 py-9 text-center shadow-sm transition hover:border-teal-400 hover:bg-teal-50/60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-200 sm:flex-row sm:gap-5 sm:px-10 sm:py-8"
+    class="group flex cursor-pointer flex-col items-center justify-center gap-4 rounded-xl border border-dashed border-slate-300 bg-white px-6 py-9 text-center shadow-sm transition hover:border-blue-400 hover:bg-blue-50/60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200 sm:flex-row sm:gap-5 sm:px-10 sm:py-8"
   >
     <span
-      class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-teal-50 text-teal-600 transition group-hover:bg-teal-100"
+      class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-blue-50 text-blue-600 transition group-hover:bg-blue-100"
     >
       <svg
         aria-hidden="true"
@@ -44,7 +44,7 @@
       ></span
     >
     <span
-      class="rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition group-hover:bg-teal-700 sm:ml-auto"
+      class="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition group-hover:bg-blue-700 sm:ml-auto"
       >Choose video</span
     >
     <input id="file" type="file" accept="video/*" class="h" />
@@ -97,7 +97,7 @@
               >Transcription model</label
             ><select
               id="model"
-              class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 shadow-sm outline-none transition focus:border-teal-400 focus:ring-4 focus:ring-teal-100"
+              class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 shadow-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
             >
               <option value="Xenova/whisper-tiny">
                 Tiny · fastest · ~40 MB
@@ -117,7 +117,7 @@
               >Spoken language</label
             ><select
               id="lang"
-              class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 shadow-sm outline-none transition focus:border-teal-400 focus:ring-4 focus:ring-teal-100"
+              class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 shadow-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
             >
               <option value="">Auto-detect</option>
             </select>
@@ -139,7 +139,7 @@
                 type="checkbox"
                 id="norm"
                 checked
-                class="mt-0.5 accent-teal-600"
+                class="mt-0.5 accent-blue-600"
               /><span
                 ><strong class="block text-slate-800">Boost quiet audio</strong
                 >Normalize audio before transcription</span
@@ -151,7 +151,7 @@
               ><input
                 type="checkbox"
                 id="gpu"
-                class="mt-0.5 accent-teal-600"
+                class="mt-0.5 accent-blue-600"
               /><span
                 ><strong class="block text-slate-800"
                   >Use GPU acceleration</strong
@@ -177,7 +177,7 @@
                 >Output resolution</label
               ><select
                 id="res"
-                class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 shadow-sm outline-none focus:border-teal-400 focus:ring-4 focus:ring-teal-100"
+                class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 shadow-sm outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
               >
                 <option value="0">Original resolution</option>
                 <option value="1080">Maximum 1080p</option>
@@ -192,7 +192,7 @@
                 >Export quality</label
               ><select
                 id="qual"
-                class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 shadow-sm outline-none focus:border-teal-400 focus:ring-4 focus:ring-teal-100"
+                class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 shadow-sm outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
               >
                 <option value=".6">Smaller file</option>
                 <option value="1" selected>Match original</option>
@@ -220,14 +220,14 @@
           </div>
           <progress
             id="bar"
-            class="h w-full accent-teal-600"
+            class="h w-full accent-blue-600"
             max="1"
           ></progress>
         </div>
         <div class="b mt-4 flex flex-wrap gap-2">
           <button
             id="go"
-            class="min-h-11 flex-1 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-200 disabled:cursor-not-allowed disabled:opacity-50"
+            class="min-h-11 flex-1 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200 disabled:cursor-not-allowed disabled:opacity-50"
           >
             Generate captions
           </button>
@@ -282,7 +282,7 @@
           </p>
         </div>
         <span
-          class="grid h-9 w-9 place-items-center rounded-xl bg-teal-50 text-sm font-bold text-teal-600"
+          class="grid h-9 w-9 place-items-center rounded-xl bg-blue-50 text-sm font-bold text-blue-600"
           >02</span
         >
       </div>
@@ -312,7 +312,7 @@
               ><input
                 id="find"
                 type="text"
-                class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none focus:border-teal-400 focus:ring-4 focus:ring-teal-100"
+                class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
               />
             </div>
             <div>
@@ -323,7 +323,7 @@
               ><input
                 id="with"
                 type="text"
-                class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none focus:border-teal-400 focus:ring-4 focus:ring-teal-100"
+                class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
               />
             </div>
             <button
@@ -347,7 +347,7 @@
                 type="number"
                 min="12"
                 max="60"
-                class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none focus:border-teal-400 focus:ring-4 focus:ring-teal-100"
+                class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
               />
             </div>
             <div>
@@ -361,7 +361,7 @@
                 type="number"
                 min="1"
                 max="3"
-                class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none focus:border-teal-400 focus:ring-4 focus:ring-teal-100"
+                class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
               />
             </div>
             <button
@@ -414,7 +414,7 @@
               >Start with a preset</label
             ><select
               id="pre"
-              class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none focus:border-teal-400 focus:ring-4 focus:ring-teal-100"
+              class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
             ></select>
           </div>
           <div class="r grid grid-cols-2 gap-4">
@@ -426,7 +426,7 @@
               ><select
                 id="font"
                 data-k="font"
-                class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none focus:border-teal-400 focus:ring-4 focus:ring-teal-100"
+                class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
               ></select>
             </div>
             <div>
@@ -441,7 +441,7 @@
                 min="2.5"
                 max="12"
                 step=".25"
-                class="mt-3 w-full accent-teal-600"
+                class="mt-3 w-full accent-blue-600"
               />
             </div>
           </div>
@@ -451,21 +451,21 @@
               ><input
                 type="checkbox"
                 data-k="bold"
-                class="accent-teal-600"
+                class="accent-blue-600"
               />Bold text</label
             ><label
               class="flex items-center gap-2 rounded-xl border border-slate-200 p-3 text-xs font-medium text-slate-700"
               ><input
                 type="checkbox"
                 data-k="upper"
-                class="accent-teal-600"
+                class="accent-blue-600"
               />Uppercase</label
             ><label
               class="flex items-center gap-2 rounded-xl border border-slate-200 p-3 text-xs font-medium text-slate-700"
               ><input
                 type="checkbox"
                 data-k="kar"
-                class="accent-teal-600"
+                class="accent-blue-600"
               />Highlight spoken word</label
             >
           </div>
@@ -510,7 +510,7 @@
                 min="0"
                 max="10"
                 step=".5"
-                class="mt-2 w-full accent-teal-600" /></label
+                class="mt-2 w-full accent-blue-600" /></label
             ><label for="ba" class="block text-xs font-semibold text-slate-600"
               >Caption box opacity
               <input
@@ -520,7 +520,7 @@
                 min="0"
                 max="1"
                 step=".05"
-                class="mt-2 w-full accent-teal-600" /></label
+                class="mt-2 w-full accent-blue-600" /></label
             ><label for="pos" class="block text-xs font-semibold text-slate-600"
               >Vertical position
               <input
@@ -529,7 +529,7 @@
                 type="range"
                 min="5"
                 max="95"
-                class="mt-2 w-full accent-teal-600"
+                class="mt-2 w-full accent-blue-600"
             /></label>
           </div>
         </div>

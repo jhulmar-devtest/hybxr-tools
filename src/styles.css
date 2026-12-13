@@ -14,7 +14,7 @@
   --canvas: #f1f2f5;
   --paper: #fff;
   --accent: #f0a53a;
-  --teal: #0f7c83;
+  --brand: #2563eb;
 }
 * {
   box-sizing: border-box;
@@ -107,7 +107,7 @@ a {
   padding: clamp(42px, 6vw, 72px) clamp(26px, 6vw, 72px);
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: #e9f1f1;
+  background: #e8eefa;
   box-shadow: 0 12px 34px #16233b08;
 }
 .hero::after {
@@ -120,7 +120,9 @@ a {
   top: -185px;
   border: 1px solid #fff;
   border-radius: 50%;
-  box-shadow: 0 0 0 22px #ffffff5c, 0 0 0 46px #ffffff38;
+  box-shadow:
+    0 0 0 22px #ffffff5c,
+    0 0 0 46px #ffffff38;
 }
 .eyebrow {
   text-transform: uppercase;
@@ -139,7 +141,7 @@ a {
   color: var(--ink);
 }
 .hero h1 span {
-  color: var(--teal);
+  color: var(--brand);
 }
 .hero-copy {
   font-size: 16px;
@@ -181,8 +183,8 @@ a {
   margin-top: 18px;
 }
 .tool-card {
-  --tool-accent: #0f7c83;
-  --tool-tile: #e8f1f1;
+  --tool-accent: #2563eb;
+  --tool-tile: #e8effc;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -215,15 +217,15 @@ a {
   background: #fff;
 }
 .tool-card-captions {
-  --tool-accent: #0f7c83;
-  --tool-tile: #e6f1ef;
-  border-color: #d3e1df;
+  --tool-accent: #2563eb;
+  --tool-tile: #e4edfc;
+  border-color: #d5e0f4;
   background: #fff;
 }
 .tool-card-converter {
-  --tool-accent: #3f5f9a;
-  --tool-tile: #e8edf6;
-  border-color: #d5dce9;
+  --tool-accent: #2f7d62;
+  --tool-tile: #e3f0ea;
+  border-color: #d3e4db;
   background: #fff;
 }
 .tool-card-transcript {
@@ -339,7 +341,7 @@ a {
   margin: 0 0 20px;
 }
 .text-link {
-  color: var(--teal);
+  color: var(--brand);
   font-size: 14px;
   font-weight: 650;
   text-decoration: none;

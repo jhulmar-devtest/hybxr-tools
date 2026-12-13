@@ -9,7 +9,7 @@
   color: #16233b;
   color-scheme: light;
   background-color: #fff;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230f7c83' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.75rem center;
   background-size: 16px;
@@ -23,17 +23,17 @@
   border-color: #b9c8d2;
 }
 .caption-tool select:focus-visible {
-  border-color: #0f7c83;
+  border-color: #2563eb;
   outline: none;
-  box-shadow: 0 0 0 3px #dceeed;
+  box-shadow: 0 0 0 3px #dbe7fc;
 }
 .caption-tool select option {
   color: #16233b;
   background: #fff;
 }
 .caption-tool #drop.on {
-  border-color: #0f7c83;
-  background: #e8f1f1;
+  border-color: #2563eb;
+  background: #e8effc;
 }
 .caption-tool #pc {
   position: absolute;
@@ -47,7 +47,7 @@
   box-shadow: 0 1px 3px #0f172a1a;
 }
 .caption-tool .cue.now {
-  border-color: #0f7c83;
-  background: #e8f1f1;
-  box-shadow: 0 0 0 3px #d5e8e5;
+  border-color: #2563eb;
+  background: #e8effc;
+  box-shadow: 0 0 0 3px #d3e2fb;
 }

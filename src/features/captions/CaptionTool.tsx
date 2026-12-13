@@ -18,7 +18,7 @@ export default function CaptionTool() {
         <div>
           <Link
             to="/"
-            className="mb-3 inline-flex items-center gap-2 text-xs font-semibold text-slate-500 transition hover:text-teal-600  "
+            className="mb-3 inline-flex items-center gap-2 text-xs font-semibold text-slate-500 transition hover:text-blue-600  "
           >
             <span aria-hidden="true">←</span> All tools
           </Link>
@@ -30,7 +30,7 @@ export default function CaptionTool() {
             Turn a video into editable captions, then export them your way.{" "}
             <Link
               to="/tools/video-to-text"
-              className="font-semibold text-teal-700 hover:underline"
+              className="font-semibold text-blue-700 hover:underline"
             >
               Just need text? Try Video to Text
             </Link>

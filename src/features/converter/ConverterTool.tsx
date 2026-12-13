@@ -20,7 +20,7 @@ function Shell({
       <div className="mx-auto mb-5 w-full max-w-[1440px] px-2 sm:px-0">
         <Link
           to="/"
-          className="mb-3 inline-flex items-center gap-2 text-xs font-semibold text-slate-500 transition hover:text-teal-600"
+          className="mb-3 inline-flex items-center gap-2 text-xs font-semibold text-slate-500 transition hover:text-blue-600"
         >
           <span aria-hidden="true">←</span> All tools
         </Link>
@@ -39,13 +39,13 @@ function PairCard({ c }: { c: Conversion }) {
   return (
     <Link
       to={`/tools/converter/${c.id}`}
-      className="group flex flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-teal-400 hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-200"
+      className="group flex flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-400 hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200"
     >
       <span className="flex items-center gap-2 text-base font-bold tracking-tight text-slate-900">
         <span>{c.from}</span>
         <span
           aria-hidden="true"
-          className="text-teal-600 transition group-hover:translate-x-0.5"
+          className="text-blue-600 transition group-hover:translate-x-0.5"
         >
           →
         </span>
@@ -125,8 +125,8 @@ function Page({ conv }: { conv: Conversion }) {
               className={({ isActive }) =>
                 `rounded-full px-3 py-1.5 text-xs font-medium shadow-sm transition ${
                   isActive
-                    ? "bg-teal-600 text-white"
-                    : "bg-white text-slate-600 hover:text-teal-700"
+                    ? "bg-blue-600 text-white"
+                    : "bg-white text-slate-600 hover:text-blue-700"
                 }`
               }
             >
@@ -136,7 +136,7 @@ function Page({ conv }: { conv: Conversion }) {
           <NavLink
             to="/tools/converter"
             end
-            className="rounded-full bg-white px-3 py-1.5 text-xs font-medium text-slate-600 shadow-sm transition hover:text-teal-700"
+            className="rounded-full bg-white px-3 py-1.5 text-xs font-medium text-slate-600 shadow-sm transition hover:text-blue-700"
           >
             All converters
           </NavLink>

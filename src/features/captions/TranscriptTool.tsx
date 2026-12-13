@@ -11,23 +11,23 @@ import {
 } from "./transcript";
 
 const field =
-  "w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 shadow-sm outline-none transition focus:border-teal-400 focus:ring-4 focus:ring-teal-100 disabled:opacity-60";
+  "w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 shadow-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100 disabled:opacity-60";
 const selectStyle = {
   appearance: "none" as const,
   paddingRight: "2.5rem",
   cursor: "pointer",
   backgroundImage:
-    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230f7c83' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")",
+    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")",
   backgroundRepeat: "no-repeat",
   backgroundPosition: "right 0.75rem center",
   backgroundSize: "16px",
 };
 const btnPrimary =
-  "min-h-11 w-full rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-200 disabled:cursor-not-allowed disabled:opacity-50";
+  "min-h-11 w-full rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200 disabled:cursor-not-allowed disabled:opacity-50";
 const btnDark =
   "min-h-11 w-full rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-slate-300";
 const btnSmall =
-  "inline-flex min-h-9 items-center justify-center rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-100 disabled:cursor-not-allowed disabled:opacity-40";
+  "inline-flex min-h-9 items-center justify-center rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100 disabled:cursor-not-allowed disabled:opacity-40";
 
 function CardHead({
   title,
@@ -44,7 +44,7 @@ function CardHead({
         <p className="text-sm font-semibold text-slate-900">{title}</p>
         <p className="mt-0.5 text-xs text-slate-500">{sub}</p>
       </div>
-      <span className="grid h-9 w-9 place-items-center rounded-xl bg-teal-50 text-sm font-bold text-teal-600">
+      <span className="grid h-9 w-9 place-items-center rounded-xl bg-blue-50 text-sm font-bold text-blue-600">
         {n}
       </span>
     </div>
@@ -97,13 +97,11 @@ export default function TranscriptTool() {
   function pick(list: FileList | null) {
     const f = list?.[0];
     if (!f) return;
-    if (
-      !(
-        f.type.startsWith("video/") ||
-        f.type.startsWith("audio/") ||
-        MEDIA_EXT.test(f.name)
-      )
-    ) {
+    if (!(
+      f.type.startsWith("video/") ||
+      f.type.startsWith("audio/") ||
+      MEDIA_EXT.test(f.name)
+    )) {
       setError(true);
       setMessage(`${f.name} isn't a video or audio file.`);
       return;
@@ -207,7 +205,7 @@ export default function TranscriptTool() {
       <div className="mx-auto mb-5 w-full max-w-[1440px] px-2 sm:px-0">
         <Link
           to="/"
-          className="mb-3 inline-flex items-center gap-2 text-xs font-semibold text-slate-500 transition hover:text-teal-600"
+          className="mb-3 inline-flex items-center gap-2 text-xs font-semibold text-slate-500 transition hover:text-blue-600"
         >
           <span aria-hidden="true">←</span> All tools
         </Link>
@@ -220,7 +218,7 @@ export default function TranscriptTool() {
           subtitles on the video instead?{" "}
           <Link
             to="/tools/auto-caption"
-            className="font-semibold text-teal-700 hover:underline"
+            className="font-semibold text-blue-700 hover:underline"
           >
             Use Auto Caption
           </Link>
@@ -258,13 +256,13 @@ export default function TranscriptTool() {
                 setDragging(false);
                 if (!busy) pick(e.dataTransfer.files);
               }}
-              className={`group flex cursor-pointer flex-col items-center gap-3 rounded-xl border border-dashed px-5 py-7 text-center shadow-sm transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-200 ${
+              className={`group flex cursor-pointer flex-col items-center gap-3 rounded-xl border border-dashed px-5 py-7 text-center shadow-sm transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200 ${
                 dragging
-                  ? "border-teal-500 bg-[#e8f1f1]"
-                  : "border-slate-300 bg-white hover:border-teal-400 hover:bg-teal-50/60"
+                  ? "border-blue-500 bg-[#e8effc]"
+                  : "border-slate-300 bg-white hover:border-blue-400 hover:bg-blue-50/60"
               }`}
             >
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-teal-50 text-teal-600 transition group-hover:bg-teal-100">
+              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-blue-50 text-blue-600 transition group-hover:bg-blue-100">
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 24 24"
@@ -371,7 +369,7 @@ export default function TranscriptTool() {
                   disabled={busy}
                   checked={stamps}
                   onChange={(e) => setStamps(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 accent-teal-600"
+                  className="mt-0.5 h-4 w-4 accent-blue-600"
                 />
                 <span>
                   Add timestamps
@@ -386,7 +384,7 @@ export default function TranscriptTool() {
                   disabled={busy}
                   checked={norm}
                   onChange={(e) => setNorm(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 accent-teal-600"
+                  className="mt-0.5 h-4 w-4 accent-blue-600"
                 />
                 <span>
                   Boost quiet audio
@@ -402,7 +400,7 @@ export default function TranscriptTool() {
                     disabled={busy}
                     checked={gpu}
                     onChange={(e) => setGpu(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 accent-teal-600"
+                    className="mt-0.5 h-4 w-4 accent-blue-600"
                   />
                   <span>
                     Use GPU
@@ -446,10 +444,10 @@ export default function TranscriptTool() {
               </p>
               {busy &&
                 (progress == null ? (
-                  <progress className="mt-2 w-full accent-teal-600" max={1} />
+                  <progress className="mt-2 w-full accent-blue-600" max={1} />
                 ) : (
                   <progress
-                    className="mt-2 w-full accent-teal-600"
+                    className="mt-2 w-full accent-blue-600"
                     max={1}
                     value={progress}
                   />

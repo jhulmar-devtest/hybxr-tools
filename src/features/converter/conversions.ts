@@ -187,7 +187,7 @@ const audioToVideo: Conversion = {
       choices: [
         { value: "#000000", label: "Black" },
         { value: "#16233b", label: "Navy" },
-        { value: "#0f7c83", label: "Teal" },
+        { value: "#2563eb", label: "Blue" },
         { value: "#ffffff", label: "White" },
       ],
     },

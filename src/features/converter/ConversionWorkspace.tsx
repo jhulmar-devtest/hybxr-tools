@@ -9,18 +9,18 @@ const defaults = (defs: OptionDef[]): Options =>
   Object.fromEntries(defs.map((d) => [d.key, d.default]));
 
 const btnPrimary =
-  "min-h-11 w-full rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-200 disabled:cursor-not-allowed disabled:opacity-50";
+  "min-h-11 w-full rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200 disabled:cursor-not-allowed disabled:opacity-50";
 const btnDark =
   "min-h-11 w-full rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-slate-300";
 const btnSmall =
-  "inline-flex min-h-9 items-center justify-center rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-100 disabled:cursor-not-allowed disabled:opacity-40";
+  "inline-flex min-h-9 items-center justify-center rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100 disabled:cursor-not-allowed disabled:opacity-40";
 const field =
-  "w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 shadow-sm outline-none transition focus:border-teal-400 focus:ring-4 focus:ring-teal-100";
+  "w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 shadow-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100";
 const selectStyle = {
   appearance: "none" as const,
   paddingRight: "2.5rem",
   backgroundImage:
-    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230f7c83' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")",
+    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")",
   backgroundRepeat: "no-repeat",
   backgroundPosition: "right 0.75rem center",
   backgroundSize: "16px",
@@ -28,7 +28,7 @@ const selectStyle = {
 
 function Badge({ children }: { children: string }) {
   return (
-    <span className="grid h-9 w-9 place-items-center rounded-xl bg-teal-50 text-sm font-bold text-teal-600">
+    <span className="grid h-9 w-9 place-items-center rounded-xl bg-blue-50 text-sm font-bold text-blue-600">
       {children}
     </span>
   );
@@ -231,13 +231,13 @@ export default function ConversionWorkspace({ conv }: { conv: Conversion }) {
               setDragging(false);
               addFiles(e.dataTransfer.files);
             }}
-            className={`group flex cursor-pointer flex-col items-center justify-center gap-4 rounded-xl border border-dashed px-6 py-9 text-center shadow-sm transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-200 sm:flex-row sm:gap-5 sm:px-8 sm:py-8 ${
+            className={`group flex cursor-pointer flex-col items-center justify-center gap-4 rounded-xl border border-dashed px-6 py-9 text-center shadow-sm transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200 sm:flex-row sm:gap-5 sm:px-8 sm:py-8 ${
               dragging
-                ? "border-teal-500 bg-[#e8f1f1]"
-                : "border-slate-300 bg-white hover:border-teal-400 hover:bg-teal-50/60"
+                ? "border-blue-500 bg-[#e8effc]"
+                : "border-slate-300 bg-white hover:border-blue-400 hover:bg-blue-50/60"
             }`}
           >
-            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-teal-50 text-teal-600 transition group-hover:bg-teal-100">
+            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-blue-50 text-blue-600 transition group-hover:bg-blue-100">
               <svg
                 aria-hidden="true"
                 viewBox="0 0 24 24"
@@ -259,7 +259,7 @@ export default function ConversionWorkspace({ conv }: { conv: Conversion }) {
               </span>
               <span className="text-sm text-slate-500">{conv.dropHint}</span>
             </span>
-            <span className="rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition group-hover:bg-teal-700 sm:ml-auto">
+            <span className="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition group-hover:bg-blue-700 sm:ml-auto">
               Choose {conv.multiple ? "files" : "file"}
             </span>
             <input
@@ -447,7 +447,7 @@ export default function ConversionWorkspace({ conv }: { conv: Conversion }) {
                             [o.key]: Number(e.target.value),
                           }))
                         }
-                        className="w-full accent-teal-600"
+                        className="w-full accent-blue-600"
                       />
                     )}
                     {o.type === "text" && (
@@ -508,10 +508,10 @@ export default function ConversionWorkspace({ conv }: { conv: Conversion }) {
             </p>
             {running &&
               (progress == null ? (
-                <progress className="mt-2 w-full accent-teal-600" max={1} />
+                <progress className="mt-2 w-full accent-blue-600" max={1} />
               ) : (
                 <progress
-                  className="mt-2 w-full accent-teal-600"
+                  className="mt-2 w-full accent-blue-600"
                   max={1}
                   value={Math.min(1, Math.max(0, progress))}
                 />
@@ -564,7 +564,7 @@ export default function ConversionWorkspace({ conv }: { conv: Conversion }) {
                     <a
                       href={r.url}
                       download={r.name}
-                      className="inline-flex min-h-9 items-center justify-center rounded-lg bg-teal-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-200"
+                      className="inline-flex min-h-9 items-center justify-center rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200"
                     >
                       Download
                     </a>

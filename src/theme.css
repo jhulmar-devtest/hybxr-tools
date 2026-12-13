@@ -62,8 +62,8 @@
     --line: #2a3446;
     --canvas: #0e131b;
     --paper: #161d29;
-    --teal: #4cc3ca;
-    --teal-text: #4cc3ca;
+    --brand: #60a5fa;
+    --brand-text: #60a5fa;
 
     /* Tailwind: the neutral scale is inverted, so every existing
        text-slate-*, bg-slate-* and border-slate-* class adapts by itself. */
@@ -77,10 +77,10 @@
     --color-slate-700: #c1cada;
     --color-slate-800: #d9e0eb;
     --color-slate-900: #eef2f7;
-    /* teal tints (backgrounds/rings). teal-400..700 keep the brand colour. */
-    --color-teal-50: #10302f;
-    --color-teal-100: #154240;
-    --color-teal-200: #1c5754;
+    /* blue tints (backgrounds/rings). blue-400..700 keep the brand colour. */
+    --color-blue-50: #12274a;
+    --color-blue-100: #173561;
+    --color-blue-200: #1e4585;
     --color-amber-50: #2a2312;
     --color-amber-800: #f0c36a;
     --color-amber-900: #f6d38d;
@@ -94,8 +94,8 @@
   :root[data-theme="dark"] .bg-\[\#f1f2f5\] {
     background-color: var(--canvas);
   }
-  :root[data-theme="dark"] .bg-\[\#e8f1f1\] {
-    background-color: #14302f;
+  :root[data-theme="dark"] .bg-\[\#e8effc\] {
+    background-color: #14274a;
   }
   /* dark buttons: stay dark (and keep their white text) instead of inverting */
   :root[data-theme="dark"] .bg-slate-900 {
@@ -104,12 +104,12 @@
   :root[data-theme="dark"] .hover\:bg-slate-700:hover {
     background-color: #36445a;
   }
-  /* teal used as text needs to be lighter to read on dark */
-  :root[data-theme="dark"] .text-teal-600,
-  :root[data-theme="dark"] .text-teal-700,
-  :root[data-theme="dark"] .hover\:text-teal-600:hover,
-  :root[data-theme="dark"] .hover\:text-teal-700:hover {
-    color: var(--teal-text);
+  /* blue used as text needs to be lighter to read on dark */
+  :root[data-theme="dark"] .text-blue-600,
+  :root[data-theme="dark"] .text-blue-700,
+  :root[data-theme="dark"] .hover\:text-blue-600:hover,
+  :root[data-theme="dark"] .hover\:text-blue-700:hover {
+    color: var(--brand-text);
   }
 
   /* ----- Site shell & home page (styles.css) ----- */
@@ -127,7 +127,7 @@
     color: #d9a24a;
   }
   :root[data-theme="dark"] .hero {
-    background: #14262a;
+    background: #131f38;
     box-shadow: 0 12px 34px #00000040;
   }
   :root[data-theme="dark"] .hero::after {
@@ -148,12 +148,12 @@
     --tool-tile: #2c2515;
   }
   :root[data-theme="dark"] .tool-card-captions {
-    --tool-accent: #4cc3ca;
-    --tool-tile: #12302f;
+    --tool-accent: #60a5fa;
+    --tool-tile: #14264a;
   }
   :root[data-theme="dark"] .tool-card-converter {
-    --tool-accent: #8fb0ee;
-    --tool-tile: #1b2640;
+    --tool-accent: #5fcf9f;
+    --tool-tile: #12302a;
   }
   :root[data-theme="dark"] .tool-card-transcript {
     --tool-accent: #e69378;
@@ -203,16 +203,16 @@
     border-color: #4a5b78;
   }
   :root[data-theme="dark"] .caption-tool select:focus-visible {
-    border-color: #3fb3ba;
-    box-shadow: 0 0 0 3px #1c5754;
+    border-color: #5b9bf8;
+    box-shadow: 0 0 0 3px #1e4585;
   }
   :root[data-theme="dark"] .caption-tool select option {
     color: var(--ink);
     background: var(--paper);
   }
   :root[data-theme="dark"] .caption-tool #drop.on {
-    border-color: #3fb3ba;
-    background: #14302f;
+    border-color: #5b9bf8;
+    background: #14274a;
   }
   :root[data-theme="dark"] .caption-tool .tab.on {
     background: #2a3547;
@@ -220,9 +220,9 @@
     box-shadow: 0 1px 3px #00000066;
   }
   :root[data-theme="dark"] .caption-tool .cue.now {
-    border-color: #3fb3ba;
-    background: #143432;
-    box-shadow: 0 0 0 3px #1c5754;
+    border-color: #5b9bf8;
+    background: #15264a;
+    box-shadow: 0 0 0 3px #1e4585;
   }
 
   /* ----- Resume Builder: editor UI only. The sheet stays white. ----- */
@@ -341,9 +341,9 @@
       input[type="url"],
       textarea
     ):focus {
-    border-color: #3fb3ba;
+    border-color: #5b9bf8;
     background: #111823;
-    box-shadow: 0 0 0 3px #3fb3ba33;
+    box-shadow: 0 0 0 3px #5b9bf833;
   }
   :root[data-theme="dark"] .resume-editor input.resume-primary-input,
   :root[data-theme="dark"] .resume-editor input.resume-primary-input:hover {
@@ -356,9 +356,9 @@
     border-color: #4c5e7c;
   }
   :root[data-theme="dark"] .resume-editor input.resume-primary-input:focus {
-    border-color: #3fb3ba;
+    border-color: #5b9bf8;
     background: #111823;
-    box-shadow: 0 0 0 3px #3fb3ba33;
+    box-shadow: 0 0 0 3px #5b9bf833;
   }
   :root[data-theme="dark"] .resume-editor input::placeholder,
   :root[data-theme="dark"] .resume-editor textarea::placeholder {
@@ -382,7 +382,7 @@
     color: #cbd5e1;
   }
   :root[data-theme="dark"] .resume-progress-heading strong {
-    color: #4cc3ca;
+    color: #60a5fa;
   }
   :root[data-theme="dark"] .resume-progress-track {
     background: #2a3547;
@@ -411,16 +411,16 @@
     color: #b3bfd0;
   }
   :root[data-theme="dark"] .resume-add-btn > span {
-    color: #4cc3ca;
+    color: #60a5fa;
   }
   :root[data-theme="dark"] .resume-add-btn:hover {
-    border-color: #3fb3ba;
-    background: #12302f;
-    color: #7fe0e6;
+    border-color: #5b9bf8;
+    background: #14264a;
+    color: #93c5fd;
   }
   :root[data-theme="dark"] .resume-add-btn:focus-visible,
   :root[data-theme="dark"] .resume-icon-btn:focus-visible {
-    outline-color: #1c5754;
+    outline-color: #1e4585;
   }
   :root[data-theme="dark"] .resume-icon-btn {
     border-color: #34415a;
@@ -429,9 +429,9 @@
     box-shadow: none;
   }
   :root[data-theme="dark"] .resume-icon-btn:hover {
-    border-color: #3fb3ba;
-    background: #12302f;
-    color: #4cc3ca;
+    border-color: #5b9bf8;
+    background: #14264a;
+    color: #60a5fa;
   }
   :root[data-theme="dark"] .resume-editor .resume-photo-row {
     border-color: #2a3547;
